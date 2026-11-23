@@ -4,6 +4,7 @@
 
 - **Challenge:** ADB Quantum Innovation Challenge: Joint-Loss Modelling for Disaster Risk Financing
 - **Team:** Eve Count (Singapore) — Lead: Gwen Lim (`gwen@evecount.com` / `gwenlynn.lim@gmail.com`)
+- **Pitch Video:** https://youtu.be/vbwBlc-Pr90
 - **Anchor Paper:** QAI Ventures, *White Paper: Quantum in Finance* (17 June 2026, Dr Tobias Denzler & Fraser Levick)
 - **Prior Work Honesty Note:** `Q-Rotate` (`github.com/evecount/quantum_rotation`) is simulation-only prior experience (no physical hardware run, and the classical baseline beats it in its own repository). It is not claimed as proven or previously applied to disaster loss.
 
