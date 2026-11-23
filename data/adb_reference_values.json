@@ -1,0 +1,26 @@
+{
+  "instrument": "Kyrgyz Republic / Tajikistan Parametric Disaster Relief Bond",
+  "bond_total_m": 160.0,
+  "bond_per_country_m": 80.0,
+  "term_years": 3,
+  "earthquake_sublimit_m": 70.0,
+  "precipitation_sublimit_m": 10.0,
+  "reference_targets": {
+    "expected_loss_m": 10.06,
+    "payout_rate": 0.04414,
+    "prob_loss_gt_80m": 0.01205,
+    "expected_loss_above_80m_usd": 282355.0,
+    "both_bonds_exhausted_prob": 0.000032
+  },
+  "scaling_inflection": {
+    "n_2_annual_states": 100,
+    "n_5_annual_states": 100000
+  },
+  "scenarios": [
+    "adb-base",
+    "adb-independent",
+    "adb-common-shock",
+    "adb-rain-stress",
+    "adb-rain-cover"
+  ]
+}
