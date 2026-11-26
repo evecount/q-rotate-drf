@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14110c">
+  <title>q-rotate-drf · ADB Quantum Innovation Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="model.js" defer></script>
+  <script src="deck.js" defer></script>
+</head>
+<body>
+<div id="progress-bar" aria-hidden="true"></div>
+
+<main id="deck" aria-label="q-rotate-drf Presentation Deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section data-time="0:00–0:20" id="slide-1" class="slide cover active" data-title="Cover">
+    <div class="cover-grid" aria-hidden="true"></div>
+    <p class="eyebrow">ADB QUANTUM INNOVATION CHALLENGE <span>/</span> QAI VENTURES &amp; AWS</p>
+    <h1>Fairness in the<br><em>Extreme<br>Joint Tail.</em></h1>
+    <p class="cover-subtitle">Rotational Born Machines &amp; Amplitude Estimation for Joint-Loss Modelling (q-rotate-drf)</p>
+
+    <div class="cover-receipt" aria-label="Kyrgyz / Tajik Bond Benchmark">
+      <div class="receipt-top"><span>KYRGYZ–TAJIK BOND</span><span>&#8599;</span></div>
+      <h3>US$160M Pool.</h3>
+      <p>30–50 yrs of sparse history.</p>
+      <div class="receipt-line"><span>Expected Loss</span><b>US$10.06M</b></div>
+      <div class="receipt-line"><span>Loss &gt; US$80M</span><b>1.205%</b></div>
+      <div class="receipt-line"><span>Both Exhausted</span><b>0.0032%</b></div>
+      <div class="receipt-total"><span>SCALING</span><strong>100 &rarr; 100,000<span>_</span></strong></div>
+    </div>
+
+    <div class="speaker"><strong>Gwendalynn Lim</strong><span>Eve Count Quantum Systems (Singapore) · SIT Applied Computing</span></div>
+    <footer>
+      <span class="slide-num">01 <i>/</i> 07</span>
+      <span>Press <b>&rarr;</b> to advance &middot; <b>S</b> speaker notes &middot; <b>G</b> grid</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>Hi, I'm Gwen Lim from Eve Count in Singapore. When a disaster hits across borders, the hardest part of financing protection is fairness: if the joint-tail math is wrong, governments either overpay for a bond they cannot afford, or the bond fails to pay out when both countries are hit at once.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 2: WHY FAIRNESS BREAKS IN CLASSICAL COPULAS -->
+  <section data-time="0:20–0:45" id="slide-2" class="slide" data-title="Fairness & Sparse Tails">
+    <header>
+      <p class="eyebrow">01 · THE FAIRNESS BOTTLENECK</p>
+      <h2>Why classical copulas <em>underprice</em> shared extremes.</h2>
+    </header>
+    <div class="two-col">
+      <div class="card">
+        <p class="label">THE BENCHMARK REALITY</p>
+        <div class="hero-metric">0.0032%</div>
+        <p class="body-copy">Both Kyrgyz Republic &amp; Tajikistan bonds (US$80M each; US$70M quarterly earthquake + US$10M annual rain) exhaust in just 3 in 100,000 terms—yet that rare joint tail sets the true price of protection.</p>
+      </div>
+      <div class="card accent-card">
+        <p class="label">WHY FAIRNESS MATTERS</p>
+        <div class="flow-pills"><span>30–50 yr Data</span><b>&rarr;</b><span>Gaussian Copula</span><b>&rarr;</b><span>Tail Missed</span></div>
+        <p class="body-copy">Rigid Gaussian and Student-t copulas flatten non-linear tail dependence. As portfolios grow from 2 to 5 CAREC countries, exact enumeration explodes from 100 to 100,000 annual states.</p>
+      </div>
+    </div>
+    <div class="takeaway">Fairness means pricing the outer tail honestly—<strong>within a pre-weighted, pre-agreed deviance band.</strong></div>
+    <footer>
+      <span class="slide-num">02 <i>/</i> 07</span>
+      <span>Kyrgyz Republic / Tajikistan Parametric Disaster Relief Bond</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>Look at the ADB Kyrgyz Republic and Tajikistan Disaster Relief Bond: US$160M total, quarterly earthquake accumulation, annual precipitation, and only 30 to 50 years of historical data. Classical Gaussian copulas flatten the joint tail, which makes the bond unfair to either the issuer or the countries.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 3: INVARIANT CORE + ROTATIONAL SCALE ENVELOPE -->
+  <section data-time="0:45–1:15" id="slide-3" class="slide" data-title="Theta & Scale Envelope">
+    <header>
+      <p class="eyebrow">02 · CORE MECHANISM</p>
+      <h2>Invariant core, <em>rotational</em> outer envelope.</h2>
+    </header>
+    <div class="three-col">
+      <div class="card">
+        <p class="label">1 · INVARIANT CORE</p>
+        <h3>Stable Trajectory</h3>
+        <p class="body-copy">Holds the baseline structural commitment between Country A and Country B steady across normal years.</p>
+      </div>
+      <div class="card">
+        <p class="label">2 · PHASE ROTATION (&theta;)</p>
+        <h3>Regime Alignment</h3>
+        <p class="body-copy"><code>RZ/RX</code> + <code>RXX</code> entanglers (qopula / MPS) rotate smoothly across seismic and rainfall contingency regimes.</p>
+      </div>
+      <div class="card accent-card">
+        <p class="label">3 · SCALE ENVELOPE (s)</p>
+        <h3>Fairness Deviance Band</h3>
+        <p class="body-copy"><code>envelope.py</code> expands outer-end tail support via <code>1 + min(cap, |s|&middot;sin&sup2;&theta;)</code> to absorb black-swan variance.</p>
+      </div>
+    </div>
+    <footer>
+      <span class="slide-num">03 <i>/</i> 07</span>
+      <span>Implemented &amp; unit-tested in src/qrotate_drf/envelope.py</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>This is our core intuition: keep an invariant inner core travelling cleanly from Country A to Country B, while letting rotational phase theta and scale s expand the outer envelope within a pre-weighted fairness cap so black-swan variance is absorbed without distorting the core.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 4: INTERACTIVE (theta, s) & SCALING MODEL -->
+  <section data-time="1:15–1:40" id="slide-4" class="slide" data-title="Interactive Envelope">
+    <header>
+      <p class="eyebrow">03 · LIVE SCALING &amp; ENVELOPE DEMO</p>
+      <h2>Explore <em>(&theta;, s)</em> and 10<sup>n</sup> scaling.</h2>
+    </header>
+    <div class="two-col">
+      <div class="card">
+        <p class="label">PARAMETERS</p>
+        <label class="slider-row">
+          <span>CAREC Countries (n): <strong id="val-n">2</strong></span>
+          <input id="ctrl-n" type="range" min="2" max="5" value="2">
+        </label>
+        <label class="slider-row">
+          <span>Regime Rotation (&theta; rad): <strong id="val-theta">0.80</strong></span>
+          <input id="ctrl-theta" type="range" min="0" max="1.57" step="0.05" value="0.80">
+        </label>
+        <label class="slider-row">
+          <span>Scale Expansion (s): <strong id="val-s">1.20</strong></span>
+          <input id="ctrl-s" type="range" min="0" max="2.5" step="0.1" value="1.20">
+        </label>
+      </div>
+      <div class="card accent-card">
+        <p class="label">LIVE OUTPUT</p>
+        <div class="stat-grid">
+          <div><span>Annual States (10<sup>n</sup>)</span><strong id="out-states">100</strong></div>
+          <div><span>Envelope Gain</span><strong id="out-gain">1.62x</strong></div>
+          <div><span>US$80M Tail Cap</span><strong id="out-tail">129.6M</strong></div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span class="slide-num">04 <i>/</i> 07</span>
+      <span>Live model matching src/qrotate_drf/envelope.py</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>As we move from n=2 to n=5 CAREC countries, exact enumeration jumps from 100 to 100,000 states—and the (theta, s) envelope scales the outer tail support cleanly within the fairness cap.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 5: 5-SCENARIO BENCHMARK & 4 CLASSICAL BASELINES -->
+  <section data-time="1:40–2:00" id="slide-5" class="slide" data-title="Benchmark Parity">
+    <header>
+      <p class="eyebrow">04 · HEAD-TO-HEAD BENCHMARK</p>
+      <h2>Same targets. <em>Zero overclaiming.</em></h2>
+    </header>
+    <div class="card">
+      <table class="bench-table">
+        <thead>
+          <tr><th>Layer / Baseline</th><th>Method</th><th>Target / Scope</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>4 Classical Baselines</td><td>MC, Scrambled Sobol, Stratified, Importance</td><td>5 ADB Scenarios at matched budgets</td><td>Verified in-repo</td></tr>
+          <tr><td>MPS / Qopula Copula</td><td>SVD-truncated MPS + RZ/RX/RXX QCBM</td><td>Non-linear joint-tail learning</td><td>Simulator-verified</td></tr>
+          <tr><td>QUBO Optimiser</td><td>Trigger &amp; tranche allocation</td><td>Minimise basis risk &amp; shortfall</td><td>Verified in-repo</td></tr>
+          <tr class="highlight-row"><td>Iterative QAE (IQAE)</td><td>Grover k=0..7 Tail-VaR estimator</td><td>1/M ideal scaling vs 1/&radic;M MC</td><td>Matched-shot parity</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer>
+      <span class="slide-num">05 <i>/</i> 07</span>
+      <span>Scenarios: adb-base, adb-independent, adb-common-shock, adb-rain-stress, adb-rain-cover</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>Every model runs on the exact same five ADB scenarios against Monte Carlo, scrambled Sobol, stratified, and importance sampling—with zero overclaiming.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 6: RESOURCE ESTIMATION & PHASE 2 WORK PLAN -->
+  <section data-time="2:00–2:20" id="slide-6" class="slide" data-title="Resources & Plan">
+    <header>
+      <p class="eyebrow">05 · AWS BRAKET RESOURCES &amp; ROADMAP</p>
+      <h2>Built for <em>30 Nov – 22 Jan.</em></h2>
+    </header>
+    <div class="two-col">
+      <div class="card">
+        <p class="label">AWS BRAKET &amp; QISKIT AER</p>
+        <p class="body-copy"><strong>Qopula / MPS:</strong> 4q (n=2) &rarr; 10q (n=5), depth 12–24, 2,000 shots + readout cal.<br><br><strong>QUBO &amp; IQAE:</strong> 6 qubits, depth 10–64, ZNE + classical MPS fallback on CPU/GPU.</p>
+      </div>
+      <div class="card accent-card">
+        <p class="label">PHASE 2 CREDIT REQUEST</p>
+        <p class="body-copy"><strong>30 Nov – 20 Dec:</strong> Official dataset + EVT marginals on Braket <code>SV1</code>/<code>TN1</code>.<br><br><strong>21 Dec – 22 Jan:</strong> CAREC n=5+ scaling + IonQ QPU validation ahead of <strong>25 Jan 2027</strong> pitch.</p>
+      </div>
+    </div>
+    <footer>
+      <span class="slide-num">06 <i>/</i> 07</span>
+      <span>White-box mechanistic interpretability + classical MPS fallback</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>We pair every circuit with explicit qubit, depth, gate, and shot accounting—requesting AWS Braket SV1, TN1, GPU, and IonQ validation credits for the December–January build window.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 7: CLOSING -->
+  <section data-time="2:20–2:35" id="slide-7" class="slide cover" data-title="Closing">
+    <header>
+      <p class="eyebrow">06 · TEAM &amp; DISCIPLINE</p>
+      <h2>Rigorous baselines.<br><em>Fair protection.</em></h2>
+    </header>
+    <div class="card">
+      <p class="body-copy"><strong>Gwendalynn Lim (Lead, Eve Count · Singapore):</strong> B.Sc. (Hons) Applied Computing (SIT), Advanced ML &amp; AI (NTU), Microsoft AICO Gold, BDO M&amp;A due diligence, 9q/17q trapped-ion compiler experience (<code>Q-Rotate</code>, simulation-only).</p>
+      <p class="body-copy" style="margin-top:14px"><strong>Video:</strong> <code>https://youtu.be/vbwBlc-Pr90</code> &nbsp;|&nbsp; <strong>Contact:</strong> <code>gwen@evecount.com</code></p>
+    </div>
+    <footer>
+      <span class="slide-num">07 <i>/</i> 07</span>
+      <span>ADB Quantum Innovation Challenge · Thank you</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>Thank you—rigorous baselines, explicit resource estimates, and fair disaster protection. I'm Gwen Lim from Eve Count.</p>
+    </aside>
+  </section>
+
+</main>
+
+<div id="notes-drawer" hidden>
+  <div class="notes-head"><span>SPEAKER NOTES</span><button id="close-notes" type="button">&times;</button></div>
+  <div id="notes-body"></div>
+</div>
+
+<div id="grid-overlay" hidden>
+  <div class="grid-head"><span>SLIDE OVERVIEW</span><button id="close-grid" type="button">&times;</button></div>
+  <div id="grid-items"></div>
+</div>
+</body>
+</html>
