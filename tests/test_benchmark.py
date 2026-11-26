@@ -1,5 +1,7 @@
 import unittest
+import numpy as np
 from qrotate_drf.benchmark import load_adb_reference, run_all_scenarios
+from qrotate_drf.envelope import rotational_scale_envelope
 
 
 class TestADBBenchmark(unittest.TestCase):
@@ -21,6 +23,13 @@ class TestADBBenchmark(unittest.TestCase):
             self.assertIn("importance_sampling", data["baselines"])
             self.assertGreater(data["qubo"]["allocated_capital_m"], 0.0)
             self.assertGreaterEqual(data["iqae_prob_gt_80m"], 0.0)
+
+    def test_rotational_scale_envelope_preserves_core(self):
+        core = np.array([2.0, 5.0, 10.0, 25.0, 90.0])
+        out = rotational_scale_envelope(core, theta=0.8, scale_s=1.2, fairness_cap=2.0)
+        self.assertEqual(out[0], core[0])
+        self.assertEqual(out[2], core[2])
+        self.assertGreater(out[-1], core[-1])
 
 
 if __name__ == "__main__":
