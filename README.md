@@ -13,7 +13,7 @@
 ## Executive Summary
 Disasters do not respect borders—when a fault line ruptures or a glacial lake bursts, losses ripple across nations in a single breath, leaving the hardest-to-price region of risk almost empty of history. The ADB Kyrgyz Republic and Tajikistan Disaster Relief Bond (US$160M total, US$80M each, 3-year term) captures this fragility in stark numbers: both bonds exhaust in just `0.0032%` of terms, yet that rare joint tail governs the true cost of protection. Classical Gaussian and Archimedean copulas with Monte Carlo flatten these shared extremes, while exact enumeration explodes from `100` annual states at $n=2$ countries to `100,000` at $n=5$.
 
-`q-rotate-drf` learns the shape of the joint tail directly from sparse records, implementing a reproducible, simulator-only benchmark comparing:
+`q-rotate-drf` models coupled cross-border risk through an **Invariant Core + Rotational Scale Envelope $(\theta, s)$**—anchoring on the invariant bond structure while using rotational angles $\theta$ and scale expansion $s$ to absorb high-variance, outer-end black-swan shocks across sparse records. It implements a reproducible, simulator-only benchmark comparing:
 1. **Classical Baselines (`baseline.py`):** Gaussian / Student-$t$ copula + Monte Carlo, scrambled Sobol, stratified sampling, and importance sampling.
 2. **MPS / Born Machine Copula (`copula.py`):** Tensor-network copula with bond dimension $\chi$ as regulariser and exact classical sampling.
 3. **Qopula Simulator (`qopula.py`):** Zhu et al. (2022, `arXiv:2109.06315`) alternating `RZ`/`RX` rotation drivers and `RXX` entanglers (simulator only).
