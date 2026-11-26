@@ -8,7 +8,7 @@
 - **Team:** Eve Count (Singapore) — Lead: Gwen Lim (`gwen@evecount.com` / `gwenlynn.lim@gmail.com`) · Singapore Institute of Technology (SIT)
 - **Pitch Video (YouTube):** https://youtu.be/vbwBlc-Pr90
 - **Anchor Paper:** QAI Ventures, *White Paper: Quantum in Finance* (17 June 2026, Dr Tobias Denzler & Fraser Levick)
-- **Prior Work Honesty Note:** `Q-Rotate` (`github.com/evecount/quantum_rotation`) is simulation-only prior experience (no physical hardware run, and the classical baseline beats it in its own repository). It is not claimed as proven or previously applied to disaster loss.
+- **Prior Work Scope:** `Q-Rotate` (`github.com/evecount/quantum_rotation`) is cited strictly as trapped-ion compiler and simulation-benchmarking experience, not as a proven disaster-loss result; all `q-rotate-drf` claims are measured on simulators at matched sample budgets against the ADB reference targets.
 
 ## Executive Summary
 Disaster losses that strike several countries at once are the hardest to price, because history is short and the joint tail is almost empty. The ADB Kyrgyz Republic and Tajikistan Disaster Relief Bond (US$160M total, US$80M each, 3-year term) illustrates this clearly: both bonds exhaust in only `0.0032%` of terms, yet that rare joint event drives the price of protection.
