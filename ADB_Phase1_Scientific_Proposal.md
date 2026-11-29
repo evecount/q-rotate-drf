@@ -84,7 +84,7 @@ Explicit quantum and classical resource accounting for Qiskit Aer and **Amazon B
 
 ## 6. Team Skills & Engineering Discipline (10%)
 
-- **Gwendalynn Lim (Lead, Eve Count Quantum Systems):** B.Sc. (Hons) Applied Computing candidate (SIT), Advanced ML & AI SCTP (NTU), Microsoft AICO 2026 Gold Winner, IEEE Guest Lecturer, and `WiT@NTU` Mentor. Prior M&A Advisory Executive at BDO Stoy Hayward (2008–2009: financial due diligence & quantitative risk valuation).
+- **Gwendalynn Lim (Lead, Eve Count Quantum Systems):** B.Sc. (Hons) Applied Computing at SIT via the CSM stackable micro-credential pathway (first micro-credential, Deep Learning Forecasting, completed Sep 2026; degree in progress), Advanced ML & AI SCTP (NTU), Microsoft AICO 2026 Gold Winner, IEEE Guest Lecturer, and `WiT@NTU` Mentor. Prior M&A Advisory Executive at BDO Stoy Hayward (2008–2009: financial due diligence & quantitative risk valuation).
 - **Compiler & Benchmarking Pedigree:** Prior `Q-Rotate` work (`github.com/evecount/quantum_rotation`, 9-qubit and 17-qubit `pytket`/`Guppy` RUS trapped-ion compilation, 0 SWAPs) is cited strictly as trapped-ion compiler and simulation-benchmarking experience—not as a proven disaster-loss result. All `q-rotate-drf` claims are measured on simulators at matched sample budgets against the ADB reference targets.
 
 ---
