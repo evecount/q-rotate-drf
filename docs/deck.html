@@ -82,6 +82,18 @@
           <p class="body-copy">With so little history, a model fitted the usual way has literally never seen the event it most needs to price. As CAREC pooling scales from n=2 to n=5 countries, exact enumeration explodes from 100 to 100,000 annual states, making tail-accurate sampling essential for fair pricing.</p>
         </div>
       </div>
+      <div style="background:#1b1b19;color:#f4efe8;border-radius:16px;padding:16px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:13.5px;line-height:1.45">
+        <div>
+          <div style="color:#e6eeaa;font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">1 · Qopula Copula (Learns Joint Dependence)</div>
+          <code style="color:#fff;font-size:13px">|&psi;(&theta;)&rang; = &prod;<sub>&ell;</sub> [&prod; R<sub>XX</sub>(&theta;) &prod; R<sub>X</sub>R<sub>Z</sub>]|0&rang;<sup>&otimes;n</sup></code>
+          <div style="color:#cfcac0;margin-top:4px">Captures non-linear cross-border co-movement without Gaussian symmetry.</div>
+        </div>
+        <div>
+          <div style="color:#e6eeaa;font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">2 · Scale Envelope (Absorbs Outer Tail Variance)</div>
+          <code style="color:#fff;font-size:13px">L<sub>env</sub>(x) = m<sub>0</sub> + (x &minus; m<sub>0</sub>)&middot;[1 + min(c<sub>fair</sub>, |s|sin<sup>2</sup>&theta;)]</code>
+          <div style="color:#cfcac0;margin-top:4px">Keeps median core m<sub>0</sub> fixed; stretches only x &gt; m<sub>0</sub> inside fairness cap c<sub>fair</sub>.</div>
+        </div>
+      </div>
     </div>
     <footer>
       <span class="slide-num">02 / 07</span>
