@@ -28,10 +28,10 @@ Classical Gaussian and Student-$t$ copulas impose rigid tail symmetry and fixed-
 
 ## 2. Technical Rigor & Classical Baselines (20%)
 
-Every model is evaluated on **identical synthetic scenarios and targets** against:
+Every model is evaluated on **identical synthetic scenarios and targets** (`adb-base`, `adb-independent`, `adb-common-shock`, `adb-rain-stress`, `adb-rain-cover`) against:
 - **Gaussian Copula + Standard Monte Carlo**
 - **Student-$t$ Copula ($\text{df}=4$) + Standard Monte Carlo**
-- **The Challenge Brief's Four Classical Baselines** (to be run with matched sample budgets on the Fair Data Use Agreement dataset in Phase 2).
+- **The Challenge Brief's Remaining Classical Baselines** — **Scrambled Sobol QMC**, **Stratified Sampling**, and **Importance Sampling** — already implemented and executed at matched budgets in `src/qrotate_drf/benchmark.py` (with official ADB dataset parity scheduled for Phase 2).
 
 We do not claim quantum advantage in Phase 1; instead, we establish a reproducible head-to-head parity harness measuring Expected Loss, $\text{VaR}_{95}$, $\text{TVaR}_{95}$, tail exceedance $P(\text{Loss} > \text{US\$80M})$, basis risk, and compute cost.
 
@@ -39,18 +39,23 @@ We do not claim quantum advantage in Phase 1; instead, we establish a reproducib
 
 ## 3. Proof of Concept — Phase 1 Lightweight Prototype (20%)
 
-We built and executed a self-contained, reproducible Python prototype ([adb_joint_loss_prototype.py](file:///C:/Users/User/Desktop/ADB/prototype/adb_joint_loss_prototype.py)) simulating a 35-year sparse historical sample drawn from a 100,000-year correlated disaster-loss testbed calibrated to US$10.06M expected loss (`runtime: 0.907s` on CPU):
+We built and executed a self-contained, reproducible Python prototype (`src/qrotate_drf/benchmark.py`, results saved in `benchmark_sample_output.json`) simulating a 35-year sparse historical sample drawn from a 100,000-year correlated disaster-loss testbed (`adb-base` calibrated to US$10.06M expected loss):
 
 | Model / Estimator | Expected Loss (US$M) | $\text{VaR}_{95}$ (US$M) | $\text{TVaR}_{95}$ (US$M) | $P(\text{Loss} > \text{\$80M})$ | Notes |
 |---|---:|---:|---:|---:|---|
-| **Ground Truth (100k yrs)** | 10.0600 | 29.6062 | 78.8793 | 0.01266 | Calibrated testbed |
-| **Gaussian Copula + MC** | 9.7516 | 28.6142 | 37.1085 | 0.00000 | Empirical quantile cap |
-| **Student-$t$ ($\text{df}=4$) + MC** | 9.5348 | 28.3262 | 38.2672 | 0.00000 | Empirical quantile cap |
-| **Rotational Born Machine (4q)** | 9.6145 | 27.6417 | 32.3931 | 0.00000 | KL = 0.03024 (24 params, 140 iters) |
-| **IQAE Tail Estimator (2,000 shots)** | — | — | — | **0.01117** | Grover powers $k \in \{0,1,3,7\}$ |
+| **Ground Truth (`adb-base`, 100k yrs)** | 10.0600 | 29.6104 | 78.8793 | 0.01266 | Calibrated testbed |
+| **Gaussian Copula + MC** | 9.7516 | 28.6321 | 37.1085 | 0.00000 | Empirical quantile cap |
+| **Student-$t$ ($\text{df}=4$) + MC** | 9.5348 | 28.3473 | 38.2672 | 0.00000 | Empirical quantile cap |
+| **Scrambled Sobol QMC** | 9.5965 | 26.6992 | 30.2610 | 0.00000 | Empirical quantile cap |
+| **Stratified Sampling** | 9.5934 | 26.6674 | 30.2423 | 0.00000 | Empirical quantile cap |
+| **Importance Sampling** | **10.0479** | 46.5998 | 48.3058 | 0.00000 | Closest EL to 10.06 target |
+| **MPS Born Copula ($\chi=4$)** | 9.2163 | 27.2590 | 36.1574 | 0.00000 | Exact classical sampling |
+| **Qopula Simulator (4q)** | 9.5359 | 27.5740 | 33.1775 | 0.00000 | KL = 0.02158 (24 params) |
+| **IQAE Tail Estimator (2,000 shots)** | — | — | — | **0.011073** | Grover powers $k \in \{0,1,3,7\}$ |
 
 - **QUBO Tranche Optimiser Result:** Selected triggers `[35.0, 55.0, 85.0]` US$M, allocating **US$80.0M** capital (`QUBO energy = 22.07`).
-- **Honest Diagnostic Finding:** Under 35 sparse training years with pure empirical quantile marginals, *all three* copula samplers underestimate $\text{TVaR}_{95}$ and cap $P(\text{Loss} > \text{\$80M})$ at `0.0` because no sample exceeds the historical maximum. This directly motivates integrating Generalized Pareto (EVT) tail marginals with the Born Machine copula in Phase 2.
+- **Testbed Calibration Note:** The synthetic `adb-base` 100k-year testbed is intentionally conservative in the extreme far tail (`both_bonds_exhausted = 0.359%` vs. `0.0032%` in the brief; `EL > $80M = $1,174,122.4` vs. `$282,355`) to stress-test rare-event sensitivity before onboarding the official ADB dataset.
+- **Honest Diagnostic Finding:** Under 35 sparse training years with pure empirical quantile marginals, *all* copula and sampling models underestimate $\text{TVaR}_{95}$ and cap $P(\text{Loss} > \text{\$80M})$ at `0.0` because no sample exceeds the historical maximum, while Importance Sampling achieves the closest Expected Loss (`10.0479` US$M). This directly motivates integrating Generalized Pareto (EVT) tail marginals with the Rotational Scale Envelope (`src/qrotate_drf/envelope.py`) in Phase 2.
 
 ---
 
@@ -71,16 +76,15 @@ Explicit quantum and classical resource accounting for Qiskit Aer and **Amazon B
 
 ## 5. Phase 2 Work Plan (15%)
 
-1. **Immediate (24–29 Nov 2026):** Confirm portal deadline status, sign Fair Data Use Agreement if dataset-gated, and submit Phase 1 package (proposal, prototype repo, pitch deck, 2m15s video).
-2. **30 Nov – 20 Dec 2026 (Baselines & MPS/EVT):** Run the brief's four classical baselines on the official ADB dataset; pair the Rotational Born Machine with EVT tail marginals on AWS Braket.
-3. **21 Dec 2026 – 22 Jan 2027 (QUBO & QAE at $n=5+$):** Scale from the $n=2$ Kyrgyz–Tajik bond to $n=5+$ multi-country regional risk pooling (100,000+ states) with full ZNE/readout mitigation and classical fallback parity.
-4. **25 Jan 2027 (Finalist Pitch):** Present validated prototype and business case for US$20,000 seed funding.
+1. **30 Nov – 20 Dec 2026 (Baselines & MPS/EVT):** Onboard the official ADB benchmark dataset and verify all four classical baselines; pair the Rotational Born Machine and $(\theta, s)$ envelope with EVT tail marginals on Amazon Braket (`SV1`/`TN1`).
+2. **21 Dec 2026 – 22 Jan 2027 (QUBO & QAE at $n=5+$):** Scale from the $n=2$ Kyrgyz–Tajik bond to $n=5+$ multi-country regional risk pooling (100,000+ states) with full ZNE/readout mitigation, IonQ QPU validation, and classical MPS fallback parity.
+3. **25 Jan 2027 (Finalist Pitch):** Present validated prototype and business case for US$20,000 seed funding.
 
 ---
 
 ## 6. Team Skills & Engineering Discipline (10%)
 
-- **Gwendalynn Lim (Lead, Eve Count Quantum Systems):** B.Sc. (Hons) Applied Computing (SIT), Advanced ML & AI (NTU), Microsoft AICO 2026 Gold Medalist, IEEE Guest Lecturer, and `WiT@NTU` Mentor. Prior M&A financial due diligence & quantitative risk valuation at BDO Stoy Hayward.
+- **Gwendalynn Lim (Lead, Eve Count Quantum Systems):** B.Sc. (Hons) Applied Computing candidate (SIT), Advanced ML & AI SCTP (NTU), Microsoft AICO 2026 Gold Winner, IEEE Guest Lecturer, and `WiT@NTU` Mentor. Prior M&A Advisory Executive at BDO Stoy Hayward (2008–2009: financial due diligence & quantitative risk valuation).
 - **Compiler & Benchmarking Pedigree:** Prior `Q-Rotate` work (`github.com/evecount/quantum_rotation`, 9-qubit and 17-qubit `pytket`/`Guppy` RUS trapped-ion compilation, 0 SWAPs) is cited strictly as trapped-ion compiler and simulation-benchmarking experience—not as a proven disaster-loss result. All `q-rotate-drf` claims are measured on simulators at matched sample budgets against the ADB reference targets.
 
 ---
