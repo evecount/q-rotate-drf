@@ -67,19 +67,19 @@
     <div class="slide-body">
       <div>
         <h2>Why classical copulas miss the joint tail</h2>
-        <p class="body-copy muted" style="margin-top:6px">Kyrgyz Republic / Tajikistan US$160M Disaster Relief Bond (US$80M each, 3-year term)</p>
+        <p class="body-copy muted" style="margin-top:6px">The price of this bond is set by an event almost nobody has ever seen: both countries exhausting their cover in the same term. Kyrgyz Republic / Tajikistan US$160M Disaster Relief Bond (US$80M each, 3-year term).</p>
       </div>
       <div class="two-col">
         <div class="card">
           <p class="eyebrow">BENCHMARK REALITY</p>
           <div class="hero-metric">0.0032%</div>
-          <p class="body-copy">Both bonds exhaust in just 3 in 100,000 terms (Loss &gt; US$80M: 1.205%, EL: US$10.06M). Earthquakes accumulate quarterly (US$70M sub-limit); precipitation is annual (US$10M).</p>
+          <p class="body-copy">Both bonds exhaust in just 3 in 100,000 terms (Loss &gt; US$80M: 1.205%, EL: US$10.06M). Earthquakes accumulate quarterly (US$70M sub-limit); precipitation is annual (US$10M). Every target on this slide is the brief's own published benchmark, so our results can be checked against ADB's numbers, not ours.</p>
         </div>
         <div class="lime-card">
           <span class="kebab">&bull;&bull;&bull;</span>
           <p class="eyebrow">DATA &amp; SCALING BOTTLENECK</p>
           <div class="flow-pills"><span>30–50 yr History</span><b>&rarr;</b><span>Gaussian Copula</span><b>&rarr;</b><span>Tail Flattened</span></div>
-          <p class="body-copy">As CAREC pooling scales from n=2 to n=5 countries, exact enumeration explodes from 100 to 100,000 annual states—making tail-accurate sampling essential for fair pricing.</p>
+          <p class="body-copy">With so little history, a model fitted the usual way has literally never seen the event it most needs to price. As CAREC pooling scales from n=2 to n=5 countries, exact enumeration explodes from 100 to 100,000 annual states, making tail-accurate sampling essential for fair pricing.</p>
         </div>
       </div>
     </div>
@@ -101,23 +101,23 @@
     <div class="slide-body">
       <div>
         <h2>Three-Layer Hybrid Architecture</h2>
-        <p class="body-copy muted" style="margin-top:6px">Invariant inner core between Country A and Country B, surrounded by a rotational outer envelope.</p>
+        <p class="body-copy muted" style="margin-top:6px">Three layers: learn how the two countries' losses move together, stretch the tail honestly where the data runs out, then price the risk and set the triggers. The invariant inner core stays fixed; only the rotational outer envelope moves.</p>
       </div>
       <div class="three-col">
         <div class="card">
           <div class="badge-row"><span>Copula Layer</span><span class="num-pill"># 1</span></div>
           <h3>MPS &amp; Qopula</h3>
-          <p class="body-copy">Alternating <code>RZ/RX</code> + <code>RXX(&theta;)</code> entanglers learn non-linear cross-border tail dependence without Gaussian symmetry.</p>
+          <p class="body-copy">Alternating <code>RZ/RX</code> + <code>RXX(&theta;)</code> entanglers learn non-linear cross-border tail dependence without Gaussian symmetry. In code, <code>copula.py</code> and <code>qopula.py</code> train on the sparse 35-year sample and generate new joint-loss years.</p>
         </div>
         <div class="card">
           <div class="badge-row"><span>Fairness Envelope</span><span class="num-pill"># 2</span></div>
           <h3>Scale Envelope (&theta;, s)</h3>
-          <p class="body-copy"><code>envelope.py</code> expands outer-end tail support via <code>1 + min(cap, |s|&middot;sin&sup2;&theta;)</code> to absorb black-swan variance fairly.</p>
+          <p class="body-copy"><code>envelope.py</code> expands outer-end tail support via <code>1 + min(cap, |s|&middot;sin&sup2;&theta;)</code> to absorb black-swan variance fairly. The cap is fixed before fitting, so the tail widens only inside a pre-agreed fairness band.</p>
         </div>
         <div class="card">
           <div class="badge-row"><span>Pricing &amp; Triggers</span><span class="num-pill"># 3</span></div>
           <h3>QUBO + Iterative QAE</h3>
-          <p class="body-copy">QUBO aligns parametric triggers to cut basis risk; IQAE estimates Tail-VaR and exceedance at matched shot budgets.</p>
+          <p class="body-copy">QUBO aligns parametric triggers to cut basis risk; IQAE estimates Tail-VaR and exceedance at matched shot budgets. The optimiser selects triggers at US$35M, US$55M and US$85M, allocating the full US$80M of cover.</p>
         </div>
       </div>
     </div>
@@ -139,6 +139,7 @@
     <div class="slide-body">
       <div>
         <h2>Explore (&theta;, s) and 10<sup>n</sup> State-Space Scaling</h2>
+        <p class="body-copy muted" style="margin-top:6px">Live envelope model: drag n from 2 to 5 countries and the state space grows from 100 to 100,000 annual states while the fairness cap holds the tail in bounds.</p>
       </div>
       <div class="two-col">
         <div class="card">
@@ -155,6 +156,7 @@
             <span>Scale Expansion (s): <strong id="val-s">1.20</strong></span>
             <input id="ctrl-s" type="range" min="0" max="2.5" step="0.1" value="1.20">
           </label>
+          <p class="body-copy muted" style="margin-top:12px">Theta rotates between coupled disaster regimes; s stretches the outer tail while the inner core stays fixed.</p>
         </div>
         <div class="lime-card">
           <span class="kebab">&bull;&bull;&bull;</span>
@@ -164,7 +166,7 @@
             <div><span>Envelope Gain</span><strong id="out-gain">1.62x</strong></div>
             <div><span>US$80M Tail Cap</span><strong id="out-tail">129.6M</strong></div>
           </div>
-          <p class="body-copy" style="margin-top:24px">Pre-weighted deviance cap preserves bond fairness while absorbing high-variance outer extremes.</p>
+          <p class="body-copy" style="margin-top:24px">Pre-weighted deviance cap preserves bond fairness while absorbing high-variance outer extremes. At n=5 the exact table would need 100,000 rows; our sampler never has to build it.</p>
         </div>
       </div>
     </div>
@@ -177,35 +179,39 @@
     </aside>
   </section>
 
-  <!-- SLIDE 5: BENCHMARK PARITY TABLE -->
-  <section id="slide-5" class="slide" data-title="Benchmark Parity">
+  <!-- SLIDE 5: RESULTS -->
+  <section id="slide-5" class="slide" data-title="Results">
     <div class="win-bar">
       <div class="win-dots"><span></span><span></span><span></span></div>
-      <div class="win-meta">04 · Head-to-Head Benchmark Parity</div>
+      <div class="win-meta">04 · Results: What the Prototype Found</div>
     </div>
     <div class="slide-body">
       <div>
-        <h2>Same Targets. Same Scenarios. Zero Hype.</h2>
-        <p class="body-copy muted" style="margin-top:6px">Evaluated across adb-base, adb-independent, adb-common-shock, adb-rain-stress, adb-rain-cover</p>
+        <h2>Results: every method, same targets, same budgets</h2>
+        <p class="body-copy muted" style="margin-top:6px">Phase 1 prototype results on <code>adb-base</code> (35-year sparse sample from a 100k-year testbed; money in US$M; full output in <code>benchmark_sample_output.json</code>).</p>
       </div>
       <table class="bench-table">
         <thead>
-          <tr><th>Method</th><th>Mechanism</th><th>Matched-Budget Scope</th><th>Verified Status</th></tr>
+          <tr><th>Method</th><th>Expected Loss</th><th>VaR 95</th><th>TVaR 95</th><th>P(Loss &gt; $80M)</th></tr>
         </thead>
         <tbody>
-          <tr><td>4 Classical Baselines</td><td>MC, Scrambled Sobol, Stratified, Importance</td><td>All 5 ADB scenarios</td><td>&#10003; Passing</td></tr>
-          <tr><td>MPS / Qopula Copula</td><td>SVD-truncated MPS + RZ/RX/RXX QCBM</td><td>Sparse-tail learning</td><td>&#10003; Simulator-run</td></tr>
-          <tr><td>QUBO + (&theta;, s) Envelope</td><td>Trigger allocation + fairness deviance cap</td><td>Basis risk &amp; capital</td><td>&#10003; Unit-tested</td></tr>
-          <tr><td>Iterative QAE (IQAE)</td><td>Grover k=0..7 Tail-VaR estimator</td><td>1/M vs 1/&radic;M parity</td><td>&#10003; 2,000-shot run</td></tr>
+          <tr><td>Ground Truth (100k-yr testbed)</td><td>10.06</td><td>29.61</td><td>78.88</td><td>1.266%</td></tr>
+          <tr><td>Gaussian Copula + MC</td><td>9.75</td><td>28.63</td><td>37.11</td><td>0</td></tr>
+          <tr><td>Student-t Copula + MC</td><td>9.53</td><td>28.35</td><td>38.27</td><td>0</td></tr>
+          <tr><td>Importance Sampling</td><td>10.05</td><td>46.60</td><td>48.31</td><td>0</td></tr>
+          <tr><td>MPS Born Copula (chi=4)</td><td>9.22</td><td>27.26</td><td>36.16</td><td>0</td></tr>
+          <tr><td>Qopula Simulator (4q, KL 0.0216)</td><td>9.54</td><td>27.57</td><td>33.18</td><td>0</td></tr>
+          <tr><td>IQAE Tail Estimator (2,000 shots)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>1.107%</td></tr>
         </tbody>
       </table>
+      <p class="body-copy">Three findings: (1) every empirical-quantile sampler caps P(Loss &gt; $80M) at zero because 35 training years never exceeded the historical maximum; (2) Importance Sampling lands closest on Expected Loss (10.05 vs. 10.06); (3) IQAE estimates the 1.266% tail exceedance at 1.107% in 2,000 shots.</p>
     </div>
     <footer>
       <span class="slide-num">05 / 07</span>
-      <span>3/3 unit tests passing · reproducible in q-rotate-drf</span>
+      <span>All 5 ADB scenarios · matched budgets · 3/3 unit tests passing · reproducible in q-rotate-drf</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Every model runs on the exact same five ADB scenarios against Monte Carlo, scrambled Sobol, stratified, and importance sampling—with zero overclaiming.</p>
+      <p>Here is what the prototype actually found. Every empirical sampler trained on 35 sparse years caps the joint-tail event at zero because nothing exceeded the historical maximum. Importance sampling is closest on expected loss at 10.05. And IQAE estimates the 1.266 percent tail probability at 1.107 percent in 2,000 shots. We do not claim quantum advantage in Phase 1; we claim a reproducible harness and an honest diagnostic.</p>
     </aside>
   </section>
 
@@ -218,7 +224,7 @@
     <div class="slide-body">
       <div>
         <h2>Phase 2 Build Roadmap &amp; Credit Request</h2>
-        <p class="body-copy muted" style="margin-top:6px">30 Nov 2026 – 22 Jan 2027 build sprint ahead of 25 Jan 2027 finalist pitch</p>
+        <p class="body-copy muted" style="margin-top:6px">30 Nov 2026 – 22 Jan 2027 build sprint ahead of the 25 Jan 2027 finalist pitch.</p>
       </div>
       <div class="four-col">
         <div class="lime-card">
@@ -229,12 +235,12 @@
         <div class="lime-card">
           <div class="timeline-dot"></div>
           <h3>30 Nov – 20 Dec</h3>
-          <p class="body-copy">Onboard ADB zip dataset + EVT marginals on Braket <code>SV1</code>/<code>TN1</code>.</p>
+          <p class="body-copy">Onboard the official ADB dataset + EVT marginals on Braket <code>SV1</code>/<code>TN1</code> so tails extend beyond the 35-year maximum.</p>
         </div>
         <div class="lime-card">
           <div class="timeline-dot"></div>
           <h3>21 Dec – 22 Jan</h3>
-          <p class="body-copy">Scale CAREC n=5+ (100,000 states) + IonQ QPU error mitigation.</p>
+          <p class="body-copy">Scale CAREC n=5+ (100,000 states) + IonQ QPU error mitigation, paired with classical MPS fallback at matched budgets.</p>
         </div>
         <div class="lime-card">
           <div class="timeline-dot"></div>
@@ -262,7 +268,7 @@
       <div class="lime-card" style="padding:28px 32px">
         <span class="kebab">&bull;&bull;&bull;</span>
         <h2>Rigorous baselines. Fair disaster protection.</h2>
-        <p class="body-copy" style="margin-top:10px">Thank you for reviewing <strong>q-rotate-drf</strong> for the ADB Quantum Innovation Challenge.</p>
+        <p class="body-copy" style="margin-top:10px">Thank you for reviewing <strong>q-rotate-drf</strong> for the ADB Quantum Innovation Challenge. Everything in this brief is reproducible from the repo: the code, the benchmark output, and tests a judge can run in under a minute.</p>
       </div>
       <div class="two-col">
         <div class="card">
@@ -273,7 +279,7 @@
         <div class="card">
           <p class="eyebrow">LINKS</p>
           <h3>Reach Out</h3>
-          <p class="body-copy"><strong>Email:</strong> <code>gwen@evecount.com</code><br><strong>LinkedIn:</strong> <code>https://www.linkedin.com/in/gwendalynnlim</code><br><strong>Video:</strong> <code>https://youtu.be/vbwBlc-Pr90</code></p>
+          <p class="body-copy"><strong>Email:</strong> <code>gwen@evecount.com</code><br><strong>LinkedIn:</strong> <code>https://www.linkedin.com/in/gwendalynnlim</code><br><strong>Repo:</strong> <code>github.com/evecount/q-rotate-drf</code><br><strong>Video:</strong> <code>https://youtu.be/vbwBlc-Pr90</code></p>
         </div>
       </div>
     </div>
