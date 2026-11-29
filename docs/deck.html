@@ -50,7 +50,7 @@
       </div>
     </div>
     <footer>
-      <span class="slide-num">01 / 07</span>
+      <span class="slide-num">01 / 08</span>
       <span>Gwendalynn Lim · Eve Count (Singapore) · Press <b>&rarr;</b> to advance · <b>S</b> speaker notes · <b>G</b> grid</span>
     </footer>
     <aside class="speaker-notes">
@@ -96,7 +96,7 @@
       </div>
     </div>
     <footer>
-      <span class="slide-num">02 / 07</span>
+      <span class="slide-num">02 / 08</span>
       <span>Fairness means pricing the outer tail within a pre-weighted deviance band</span>
     </footer>
     <aside class="speaker-notes">
@@ -138,7 +138,7 @@
       </div>
     </div>
     <footer>
-      <span class="slide-num">03 / 07</span>
+      <span class="slide-num">03 / 08</span>
       <span>Implemented &amp; unit-tested in src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
@@ -198,7 +198,7 @@
       </div>
     </div>
     <footer>
-      <span class="slide-num">04 / 07</span>
+      <span class="slide-num">04 / 08</span>
       <span>Live calculation matching src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
@@ -207,39 +207,41 @@
   </section>
 
   <!-- SLIDE 5: RESULTS -->
-  <section id="slide-5" class="slide" data-title="Results">
+  <section id="slide-5" class="slide" data-title="The Result">
     <div class="win-bar">
       <div class="win-dots"><span></span><span></span><span></span></div>
       <div class="win-meta">04 · Results: What the Prototype Found</div>
     </div>
     <div class="slide-body">
       <div>
-        <h2>Results: every method, same targets, same budgets</h2>
-        <p class="body-copy muted" style="margin-top:6px">Phase 1 prototype results on <code>adb-base</code> (35-year sparse sample from a 100k-year testbed; money in US$M; full output in <code>benchmark_sample_output.json</code>).</p>
-        <p class="body-copy" style="margin-top:6px;font-size:13.5px"><strong>Plain-English Guide:</strong> <strong>Expected Loss</strong> = avg annual payout &middot; <strong>VaR 95</strong> = 1-in-20 yr loss &middot; <strong>TVaR 95</strong> = avg worst-5% disaster &middot; <strong>P(Loss &gt; $80M)</strong> = severe tail attachment risk.</p>
+        <h2>Six methods priced the disaster at zero. IQAE saw it.</h2>
+        <p class="body-copy muted" style="margin-top:6px">Every empirical-quantile sampler trained on the same 35 sparse years priced the extreme tail past US$80M at zero. The 2,000-shot IQAE estimator returned 1.107% against the testbed's 1.266%.</p>
       </div>
-      <table class="bench-table">
-        <thead>
-          <tr><th>Method</th><th>Expected Loss</th><th>VaR 95</th><th>TVaR 95</th><th>P(Loss &gt; $80M)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Ground Truth (100k-yr testbed)</td><td>10.06</td><td>29.61</td><td>78.88</td><td>1.266%</td></tr>
-          <tr><td>Gaussian Copula + MC</td><td>9.75</td><td>28.63</td><td>37.11</td><td>0</td></tr>
-          <tr><td>Student-t Copula + MC</td><td>9.53</td><td>28.35</td><td>38.27</td><td>0</td></tr>
-          <tr><td>Importance Sampling</td><td>10.05</td><td>46.60</td><td>48.31</td><td>0</td></tr>
-          <tr><td>MPS Born Copula (chi=4)</td><td>9.22</td><td>27.26</td><td>36.16</td><td>0</td></tr>
-          <tr><td>Qopula Simulator (4q, KL 0.0216)</td><td>9.54</td><td>27.57</td><td>33.18</td><td>0</td></tr>
-          <tr><td>IQAE Tail Estimator (2,000 shots)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>1.107%</td></tr>
-        </tbody>
-      </table>
-      <p class="body-copy">Three findings: (1) every empirical-quantile sampler caps P(Loss &gt; $80M) at zero because 35 training years never exceeded the historical maximum; (2) Importance Sampling lands closest on Expected Loss (10.05 vs. 10.06); (3) IQAE estimates the 1.266% tail exceedance at 1.107% in 2,000 shots.</p>
+      <div class="three-col">
+        <div class="card">
+          <p class="eyebrow">EMPIRICAL SAMPLERS SAID</p>
+          <div class="hero-metric">0</div>
+          <p class="body-copy">The tail exceedance every copula and classical sampler gave past US$80M. In 35 training years it never happened, so pure empirical quantiles cap at zero.</p>
+        </div>
+        <div class="lime-card">
+          <span class="kebab">&bull;&bull;&bull;</span>
+          <p class="eyebrow">QUANTUM ESTIMATOR (IQAE)</p>
+          <div class="hero-metric">1.107%</div>
+          <p class="body-copy">IQAE's 2,000-shot estimate for P(Loss &gt; US$80M), against the 1.266% testbed truth. Motivates EVT tail marginals + (&theta;, s) envelope in Phase 2.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">CLASSICAL BEST (EL)</p>
+          <div class="hero-metric">10.05</div>
+          <p class="body-copy">Closest Expected Loss (US$10.0479M) to the US$10.06M target, from Importance Sampling. Our harness keeps the best classical methods honest and in the loop.</p>
+        </div>
+      </div>
     </div>
     <footer>
-      <span class="slide-num">05 / 07</span>
-      <span>All 5 ADB scenarios · matched budgets · 3/3 unit tests passing · reproducible in q-rotate-drf</span>
+      <span class="slide-num">05 / 08</span>
+      <span>Full results table: Appendix (Slide 8) · benchmark_sample_output.json · 3/3 tests passing</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Here is what the prototype actually found. Every empirical sampler trained on 35 sparse years caps the joint-tail event at zero because nothing exceeded the historical maximum. Importance sampling is closest on expected loss at 10.05. And IQAE estimates the 1.266 percent tail probability at 1.107 percent in 2,000 shots. We do not claim quantum advantage in Phase 1; we claim a reproducible harness and an honest diagnostic.</p>
+      <p>Here is the result in one breath. Every empirical sampler trained on 35 sparse years priced the extreme tail past US$80M at zero, because nothing in that short sample exceeded the historical maximum. Importance sampling nailed the average loss at 10.05. And IQAE estimated the 1.266 percent tail probability at 1.107 percent in 2,000 shots—showing exactly why Phase 2 pairs EVT tail marginals with our (theta, s) envelope.</p>
     </aside>
   </section>
 
@@ -278,7 +280,7 @@
       </div>
     </div>
     <footer>
-      <span class="slide-num">06 / 07</span>
+      <span class="slide-num">06 / 08</span>
       <span>Qubits: 4q (n=2) &rarr; 10q (n=5), depth 12–64, 2,000 shots + readout/ZNE mitigation</span>
     </footer>
     <aside class="speaker-notes">
@@ -312,11 +314,46 @@
       </div>
     </div>
     <footer>
-      <span class="slide-num">07 / 07</span>
+      <span class="slide-num">07 / 08</span>
       <span>ADB Quantum Innovation Challenge · Team Eve Count</span>
     </footer>
     <aside class="speaker-notes">
       <p>Thank you—rigorous baselines, explicit resource estimates, and fair disaster protection. I'm Gwen Lim from Eve Count.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 8: APPENDIX FULL RESULTS -->
+  <section id="slide-8" class="slide" data-title="Appendix: Full Results">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">Appendix · Full adb-base Results</div>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Appendix: full adb-base results</h2>
+        <p class="body-copy muted" style="margin-top:6px">Money figures in US$M. <strong>Expected Loss</strong> = avg annual payout &middot; <strong>VaR 95</strong> = 1-in-20 yr loss &middot; <strong>TVaR 95</strong> = avg worst-5% disaster &middot; Full 5-scenario output in <code>benchmark_sample_output.json</code>.</p>
+      </div>
+      <table class="bench-table">
+        <thead>
+          <tr><th>Method</th><th>Expected Loss</th><th>VaR 95</th><th>TVaR 95</th><th>P(Loss &gt; $80M)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ground Truth (100k-yr testbed)</td><td>10.06</td><td>29.61</td><td>78.88</td><td>1.266%</td></tr>
+          <tr><td>Gaussian Copula + MC</td><td>9.75</td><td>28.63</td><td>37.11</td><td>0</td></tr>
+          <tr><td>Student-t Copula + MC</td><td>9.53</td><td>28.35</td><td>38.27</td><td>0</td></tr>
+          <tr><td>Importance Sampling</td><td>10.05</td><td>46.60</td><td>48.31</td><td>0</td></tr>
+          <tr><td>MPS Born Copula (chi=4)</td><td>9.22</td><td>27.26</td><td>36.16</td><td>0</td></tr>
+          <tr><td>Qopula Simulator (4q, KL 0.0216)</td><td>9.54</td><td>27.57</td><td>33.18</td><td>0</td></tr>
+          <tr><td>IQAE Tail Estimator (2,000 shots)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>1.107%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer>
+      <span class="slide-num">08 / 08</span>
+      <span>All 5 ADB scenarios · matched budgets · reproducible in q-rotate-drf</span>
+    </footer>
+    <aside class="speaker-notes">
+      <p>Appendix: the full numbers behind slide 5, for anyone who wants to check our arithmetic.</p>
     </aside>
   </section>
 
