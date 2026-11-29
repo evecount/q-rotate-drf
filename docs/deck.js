@@ -42,6 +42,21 @@
   document.getElementById("close-notes")?.addEventListener("click", () => { notesDrawer.hidden = true; });
   document.getElementById("close-grid")?.addEventListener("click", () => { gridOverlay.hidden = true; });
 
+  // Clickable Prev / Next floating pills + Slide 1 arrow pill
+  document.querySelectorAll(".pill-arrow").forEach((el) => {
+    el.style.cursor = "pointer";
+    el.addEventListener("click", () => show(idx + 1));
+  });
+
+  const nav = document.createElement("div");
+  nav.style.cssText = "position:fixed;right:48px;bottom:38px;display:flex;gap:8px;z-index:55;";
+  const btnStyle = "background:#1b1b19;color:#fff;border:1px solid #1b1b19;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;";
+  nav.innerHTML = `<button id="btn-prev" type="button" style="${btnStyle}">&larr; Prev</button><button id="btn-next" type="button" style="${btnStyle}">Next &rarr;</button><button id="btn-notes" type="button" style="background:#e6eeaa;color:#1b1b19;border:1px solid #1b1b19;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;">Notes (S)</button>`;
+  document.body.appendChild(nav);
+  document.getElementById("btn-prev").addEventListener("click", () => show(idx - 1));
+  document.getElementById("btn-next").addEventListener("click", () => show(idx + 1));
+  document.getElementById("btn-notes").addEventListener("click", () => { notesDrawer.hidden = !notesDrawer.hidden; });
+
   const hashMatch = location.hash.match(/^#slide-(\d+)$/);
   show(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0);
 })();
