@@ -55,8 +55,8 @@
       <span>Gwendalynn Lim &middot; Eve Count &middot; <b>&rarr;</b> advance &middot; <b>S</b> notes &middot; <b>G</b> grid</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Hi, I'm Gwen Lim from Eve Count in Singapore. When an earthquake or flood crosses a border, two neighbouring countries need protection that pays out together—priced with no free lunch in the tail, so the trade works for both sides.</p>
-      <p>That price lives or dies on the rarest case of all: both countries hit at once. With only 30 to 50 years of records, classical maths flattens that joint worst case almost to zero. Our system, <strong>q-rotate-drf</strong>, learns it, prices it, and sets balanced payout triggers—tested end to end on ADB's US$160M Kyrgyz Republic and Tajikistan Disaster Relief Bond.</p>
+      <p><strong>Story:</strong> Hi, I'm Gwen Lim from Eve Count in Singapore, and this is our submission for the Asian Development Bank's Quantum Innovation Challenge, with QAI Ventures and AWS. Let's talk about the Kyrgyz Republic and Tajikistan—mountainous Central Asian neighbours sitting on the same active fault lines. Countries in seismic zones use ADB-backed disaster bonds so emergency cash arrives in days instead of waiting months for aid, but that only works if the price is right for both countries and investors. With only 35 years of records, standard models struggle when a major earthquake hits both neighbours at once. Our quantum prototype, <strong>q-rotate-drf</strong>, learns that tail risk—the rare worst-case shock where both countries lose big together—and sets payout triggers that hold.</p>
+      <p><strong>Technical Q&amp;A:</strong> End-to-end 5-scenario Python harness (<code>adb-base</code> + 4 stress scenarios, 3/3 tests passing) built on Zhu et al. (<code>arXiv:2109.06315</code>), Copula IQAE (<code>arXiv:2404.10624</code>), and Woerner &amp; Egger (<code>arXiv:1806.06893</code>).</p>
     </aside>
   </section>
 
@@ -102,8 +102,8 @@
       <span>Tail equilibrium means pricing the outer tail within a pre-weighted deviance band</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Look at the ADB Kyrgyz–Tajik bond: US$160M total, combining quarterly earthquake accumulation and annual precipitation, with only 30 to 50 years of history. A classical Gaussian copula has literally never seen both countries hit past US$80M at once, so it misprices the bond for either the issuer or the countries.</p>
-      <p>As CAREC pooling scales from 2 to 5 countries, exact annual states explode from 100 to 100,000. Our two-part core fixes both: the <strong>Qopula</strong> circuit learns non-linear dependence, while our <strong>Scale Envelope</strong> keeps the median core fixed and expands only the outer tail inside a pre-agreed deviance cap.</p>
+      <p><strong>Story:</strong> Standard risk models work well in normal years, but sparse historical records give very little signal when a single disaster hits both countries hard. Our rotational model solves that on the two-country bond itself: a compact quantum circuit learns how cross-border disasters move together, paired with a bounded envelope. Think of that envelope like a shock absorber: in everyday years, pricing stays anchored at the median so nobody overpays. When losses cross into crisis territory, it stretches—up to a pre-agreed safety ceiling.</p>
+      <p><strong>Technical Q&amp;A:</strong> ADB Kyrgyz–Tajik bond: US$160M, quarterly earthquake accumulation + annual precipitation. Qopula Born circuit (<code>RZ/RX</code> + <code>RXX</code>) captures non-linear dependence without Gaussian symmetry; Scale Envelope <code>L_env(x) = m0 + (x - m0)[1 + min(c_cap, |s|sin^2 theta)]</code> fixes median core <code>m0</code>.</p>
     </aside>
   </section>
 
@@ -145,8 +145,8 @@
       <span>Implemented &amp; unit-tested in src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Here is our three-layer hybrid architecture, implemented and unit-tested in Python. Layer 1 is the Qopula and MPS Born machine—alternating single-qubit rotations and RXX entanglers on 4 to 10 qubits.</p>
-      <p>Layer 2 is <code>envelope.py</code>: an invariant inner core travels cleanly from Country A to Country B, while rotational phase theta and scale s widen outer-tail support inside a fixed deviance cap of 2.5. Layer 3 pairs a QUBO optimiser—selecting triggers at US$35M, US$55M, and US$85M—with Iterative QAE to price the extreme tail.</p>
+      <p><strong>Story:</strong> The system works in three clean layers. First, a quantum copula learns how disaster losses move together across borders, without forcing rigid textbook assumptions. Second, our rotational envelope anchors normal-year pricing while allowing the outer tail to expand inside a strict safety cap—so premiums stay balanced and predictable. Third, a quantum optimiser picks payout triggers that match real-world losses, while quantum amplitude estimation prices the extreme tail.</p>
+      <p><strong>Technical Q&amp;A:</strong> Layer 1: <code>copula.py</code> / <code>qopula.py</code> (4q for n=2, 10q for n=5). Layer 2: <code>envelope.py</code> (<code>fairness_cap = 2.5</code> default, unit-tested core invariance). Layer 3: QUBO trigger selection at US$35M / US$55M / US$85M (allocating US$80M cover) + IQAE (<code>qae.py</code>, 2,000 shots).</p>
     </aside>
   </section>
 
@@ -213,8 +213,8 @@
       <span>Live calculation matching src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Watch the live model as we scale from 2 to 5 CAREC countries. In calm regimes, small theta keeps Envelope Gain near 1x so governments don't overpay in quiet years. As cross-border stress rises, theta and s expand outer support while the deviance cap prevents runaway premiums.</p>
-      <p>At n=5, an exact classical table would need 100,000 rows—our sampler never has to build it, giving bond structurers lower basis risk, tighter capital efficiency around the US$10.06M Expected Loss, and funded tail solvency.</p>
+      <p><strong>Story:</strong> Here is how the rotational envelope behaves across market regimes. In quiet years, the multiplier stays close to one, so neither country overpays. When cross-border stress rises, the envelope absorbs the shock while the safety cap prevents runaway premiums. In plain terms, that gives the bond three things: payouts that match real damage on the ground, premiums without bloated buffers, and money that is still there when both countries get hit at once—with room to grow into larger regional pools later.</p>
+      <p><strong>Technical Q&amp;A:</strong> Scaling <code>n=2 → n=5</code> grows annual states <code>10^n</code> from 100 to 100,000. At <code>theta=0.80, s=1.20</code> gain is 1.62x (US$129.6M cap); at max <code>theta=1.57, s=2.50</code> gain caps at 3.50x (US$280.0M). Design KPIs: basis risk alignment, capital efficiency around US$10.06M EL, and 0.0032% dual-exhaustion solvency.</p>
     </aside>
   </section>
 
@@ -258,8 +258,8 @@
       <span>Full results table in ADB_Phase1_Scientific_Proposal.pdf &amp; benchmark_sample_output.json · 3/3 tests passing</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Here is what our 5-scenario benchmark found on <code>adb-base</code> (3/3 tests passing). In our calibrated testbed, the true probability of joint losses exceeding US$80M is 1.266%. Every classical copula and empirical sampler trained on the 35-year record priced it at zero.</p>
-      <p>Importance sampling nailed Expected Loss at 10.05 against 10.06—we keep the best classical methods in the loop and honest. Meanwhile, Iterative Quantum Amplitude Estimation (IQAE)—which gets the quadratic sampling speedup, error shrinking as 1/N rather than 1/&radic;N—priced that roughly 1-in-80-year US$80M+ joint shock at 1.107% in 2,000 shots, catching 87% of the true tail while classical copulas slept on it at zero. Paired with our 4-qubit Qopula (KL 0.0216), it is slated for Braket QPU runs in Phase 2.</p>
+      <p><strong>Story:</strong> Here is what our benchmark showed. Because 35 years of history didn't include a worst-case double disaster, standard models treated that extreme risk as zero. We keep classical methods for everyday averages, while our quantum estimator caught nearly 90% of that hidden risk—turning a dangerous blind spot into something both sides can plan for.</p>
+      <p><strong>Technical Q&amp;A:</strong> <code>adb-base</code> (<code>benchmark_sample_output.json</code>, 3/3 tests): Ground Truth EL 10.06, VaR95 29.61, TVaR95 78.88, P(&gt;$80M) 1.266%. Importance Sampling EL 10.0479 (best classical). 4q Qopula KL 0.02158. IQAE (Grover k=[0,1,3,7], 2,000 shots) = 1.107% (87% of truth, 1/N scaling vs 1/&radic;N).</p>
     </aside>
   </section>
 
@@ -274,7 +274,7 @@
         <h2>Phase 2 Build Roadmap<br>&amp; Credit Request</h2>
         <p class="body-copy" style="margin-top:6px">Phase 2 is already scoped: onboard ADB's official dataset, attach extreme-value tails where the sparse data runs out, then scale to five countries and validate on real trapped-ion hardware.</p>
       </div>
-      <div class="hero-band">54 days. One dataset. <span>Five countries.</span> One pitch.</div>
+      <div class="hero-band">54 days. Official ADB dataset. <span>Extreme-value tails.</span> Real QPU validation.</div>
       <div class="sprint-bar">
         <div class="seg seg-ink" style="flex:0 0 130px">29 NOV<small>Submit</small></div>
         <div class="seg seg-lime" style="flex:21">30 NOV &ndash; 20 DEC<small>EVT tails + official dataset</small></div>
@@ -317,8 +317,8 @@
       <span>Qubits: 4q (n=2) &rarr; 10q (n=5), depth 12–64, 2,000 shots + readout/ZNE mitigation</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Phase 2 is scoped across 54 days to the 25 January finalist pitch. From 30 Nov to 20 Dec, we onboard the official ADB dataset and attach EVT tail marginals on Amazon Braket SV1 and TN1 simulators.</p>
-      <p>From 21 Dec to 22 Jan, we scale to 5+ countries (100,000 states) and run small-shot IonQ trapped-ion QPU validation with ZNE and readout error mitigation—always paired with a classical MPS fallback at matched budgets, with explicit 4–10 qubit, depth 12–64, 2,000-shot accounting.</p>
+      <p><strong>Story:</strong> In Phase 2, we will connect ADB's official dataset so the model can look beyond 35 years of history and prepare for disasters worse than the past. With AWS Braket credits, we will also validate small circuits on cloud quantum hardware—because as more countries share disaster cover, quantum computing helps price those joint risks accurately without shortcuts, so relief funds reach communities faster when disaster hits.</p>
+      <p><strong>Technical Q&amp;A:</strong> 54-day sprint (30 Nov – 22 Jan → 25 Jan pitch, US$20k seed). Braket credits requested for <code>SV1</code>/<code>TN1</code>, GPU (EVT+MPS), and small-shot IonQ QPU validation. Explicit budget: 4q–10q, depth 12–64, 8–22 <code>RXX</code> / 42–140 <code>CX</code>, 2,000 shots + readout/ZNE mitigation, MPS fallback.</p>
     </aside>
   </section>
 
@@ -343,7 +343,7 @@
         <div class="card">
           <p class="eyebrow">LINKS</p>
           <h3>Reach Out</h3>
-          <p class="body-copy"><strong>Email:</strong> <a href="mailto:gwen@evecount.com">gwen@evecount.com</a><br><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gwendalynnlim" target="_blank" rel="noopener">linkedin.com/in/gwendalynnlim</a><br><strong>Repo:</strong> <a href="https://github.com/evecount/q-rotate-drf" target="_blank" rel="noopener">github.com/evecount/q-rotate-drf</a><br><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=7p13es41Mro" target="_blank" rel="noopener">youtube.com/watch?v=7p13es41Mro</a></p>
+          <p class="body-copy"><strong>Email:</strong> <a href="mailto:gwen@evecount.com">gwen@evecount.com</a><br><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gwendalynnlim" target="_blank" rel="noopener">linkedin.com/in/gwendalynnlim</a><br><strong>Repo:</strong> <a href="https://github.com/evecount/q-rotate-drf" target="_blank" rel="noopener">github.com/evecount/q-rotate-drf</a><br><strong>Explainer Video:</strong> <a href="https://youtu.be/j8kRkLAWzlg" target="_blank" rel="noopener">youtu.be/j8kRkLAWzlg</a><br><strong>Team Profile:</strong> <a href="https://youtu.be/7p13es41Mro" target="_blank" rel="noopener">youtu.be/7p13es41Mro</a></p>
         </div>
       </div>
     </div>
@@ -352,7 +352,8 @@
       <span>ADB Quantum Innovation Challenge · Team Eve Count</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Thank you for reviewing q-rotate-drf. Everything in this brief is reproducible directly from our repository—the code, the five-scenario benchmark output, and unit tests any judge can run in under a minute. I'm Gwen Lim from Eve Count in Singapore: rigorous baselines, explicit quantum resource estimates, and bankable disaster protection. Thank you.</p>
+      <p><strong>Story:</strong> Countries shouldn't have to suffer an unprecedented disaster before their protection is priced accurately. I'm Gwen Lim from Eve Count in Singapore, helping build reliable cross-border disaster cover with q-rotate-drf. Thank you.</p>
+      <p><strong>Technical Q&amp;A:</strong> Prior <code>Q-Rotate</code> (9q/17q <code>pytket</code>/<code>Guppy</code> RUS, 0 SWAPs) is cited strictly as trapped-ion compiler pedigree, not disaster-loss proof. All <code>q-rotate-drf</code> claims are simulator-verified at matched budgets.</p>
     </aside>
   </section>
 

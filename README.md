@@ -1,12 +1,13 @@
 # q-rotate-drf
 
-[![q-rotate-drf Team Profile Video](docs/banner.png)](https://www.youtube.com/watch?v=7p13es41Mro)
+[![q-rotate-drf Solution Explainer Video](docs/banner.png)](https://youtu.be/j8kRkLAWzlg)
 
 **Rotational Born Machines and Amplitude Estimation for Joint-Loss Modelling: Learning Correlated Disaster Tails from Sparse Data**
 
 - **Challenge:** ADB Quantum Innovation Challenge: Joint-Loss Modelling for Disaster Risk Financing
 - **Team:** Eve Count (Singapore) — Lead: Gwen Lim (`gwen@evecount.com` / `gwenlynn.lim@gmail.com`) · Singapore Institute of Technology (SIT)
-- **Team Profile Video (YouTube):** https://www.youtube.com/watch?v=7p13es41Mro
+- **Solution Explainer Video (YouTube):** https://youtu.be/j8kRkLAWzlg
+- **Team Profile Video (YouTube):** https://youtu.be/7p13es41Mro
 - **Anchor Paper:** QAI Ventures, *White Paper: Quantum in Finance* (17 June 2026, Dr Tobias Denzler & Fraser Levick)
 - **Prior Work Scope:** `Q-Rotate` (`github.com/evecount/quantum_rotation`) is cited strictly as trapped-ion compiler and simulation-benchmarking experience, not as a proven disaster-loss result; all `q-rotate-drf` claims are measured on simulators at matched sample budgets against the ADB reference targets.
 
