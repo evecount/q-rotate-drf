@@ -5,6 +5,7 @@
   const notesBody = document.getElementById("notes-body");
   const gridOverlay = document.getElementById("grid-overlay");
   const gridItems = document.getElementById("grid-items");
+  const tableOverlay = document.getElementById("table-overlay");
 
   let idx = 0;
 
@@ -35,12 +36,16 @@
     else if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
     else if (e.key.toLowerCase() === "s") { notesDrawer.hidden = !notesDrawer.hidden; }
     else if (e.key.toLowerCase() === "g") { buildGrid(); gridOverlay.hidden = !gridOverlay.hidden; }
-    else if (e.key === "Escape") { notesDrawer.hidden = true; gridOverlay.hidden = true; }
+    else if (e.key.toLowerCase() === "i" && tableOverlay) { tableOverlay.hidden = !tableOverlay.hidden; }
+    else if (e.key === "Escape") { notesDrawer.hidden = true; gridOverlay.hidden = true; if (tableOverlay) tableOverlay.hidden = true; }
     else if (/^[1-9]$/.test(e.key)) { const t = parseInt(e.key, 10) - 1; if (t < slides.length) show(t); }
   });
 
   document.getElementById("close-notes")?.addEventListener("click", () => { notesDrawer.hidden = true; });
   document.getElementById("close-grid")?.addEventListener("click", () => { gridOverlay.hidden = true; });
+  document.getElementById("btn-table")?.addEventListener("click", () => { if (tableOverlay) tableOverlay.hidden = !tableOverlay.hidden; });
+  document.getElementById("close-table")?.addEventListener("click", () => { if (tableOverlay) tableOverlay.hidden = true; });
+  tableOverlay?.addEventListener("click", (e) => { if (e.target === tableOverlay) tableOverlay.hidden = true; });
 
   // Clickable Prev / Next floating pills + Slide 1 arrow pill
   document.querySelectorAll(".pill-arrow").forEach((el) => {
@@ -59,4 +64,23 @@
 
   const hashMatch = location.hash.match(/^#slide-(\d+)$/);
   show(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0);
+
+  // Subtle 1-second sequential spotlight on Slides 1, 2, 3, 5, 6, 7 (Slide 4 has its own 1s slider demo)
+  let pulseTick = 0;
+  setInterval(() => {
+    const active = slides[idx];
+    if (!active || active.id === "slide-4") return;
+    document.querySelectorAll(".step-active").forEach((el) => el.classList.remove("step-active"));
+    let targets = [];
+    if (active.id === "slide-1") targets = Array.from(active.querySelectorAll(".flow-pills span"));
+    else if (active.id === "slide-2") targets = Array.from(active.querySelectorAll(".two-col > div"));
+    else if (active.id === "slide-3") targets = Array.from(active.querySelectorAll(".three-col > div"));
+    else if (active.id === "slide-5") targets = Array.from(active.querySelectorAll(".three-col > div"));
+    else if (active.id === "slide-6") targets = Array.from(active.querySelectorAll(".four-col > div"));
+    else if (active.id === "slide-7") targets = Array.from(active.querySelectorAll(".two-col > div"));
+    if (targets.length > 0) {
+      targets[pulseTick % targets.length].classList.add("step-active");
+      pulseTick++;
+    }
+  }, 1000);
 })();

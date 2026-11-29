@@ -288,3 +288,34 @@ footer {
   .slide { display: flex !important; page-break-after: always; height: 100vh; border-radius: 0; }
   #progress-bar, #notes-drawer, #grid-overlay { display: none !important; }
 }
+
+/* Slide 6 Makeover */
+#slide-6 .slide-body { justify-content: flex-start; gap: 14px; }
+#slide-6 .four-col { flex: 1; align-items: stretch; }
+#slide-6 .lime-card { display: flex; flex-direction: column; padding: 24px; }
+#slide-6 .lime-card h3 { font-size: 28px; margin: 4px 0 8px; }
+#slide-6 .lime-card .body-copy { font-size: 15.5px; line-height: 1.45; }
+#slide-6 .timeline-dot { width: 18px; height: 18px; background: var(--ink); }
+#slide-6 .card-foot { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
+.hero-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 18px 26px; font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
+.hero-band span { color: var(--lime); }
+.sprint-bar { display: flex; gap: 6px; }
+.sprint-bar .seg { border: 1.25px solid var(--border); border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 13.5px; display: flex; flex-direction: column; justify-content: center; }
+.sprint-bar .seg small { display: block; font-weight: 600; font-size: 11.5px; opacity: 0.78; margin-top: 2px; }
+.seg-ink { background: var(--ink); color: #fff; }
+.seg-lime { background: var(--lime); color: var(--ink); }
+.seg-white { background: var(--surface); color: var(--ink); }
+
+/* Subtle 1-second slide spotlight */
+.flow-pills span, .card, .lime-card, .sprint-bar .seg, .dark-formula-col {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.flow-pills span.step-active {
+  background: var(--ink) !important;
+  color: var(--lime) !important;
+  transform: translateY(-2px);
+}
+.card.step-active, .lime-card.step-active, .sprint-bar .seg.step-active {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(27, 27, 25, 0.14);
+}
