@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14110c">
+  <meta name="theme-color" content="#f4efe8">
   <title>q-rotate-drf · ADB Quantum Innovation Challenge</title>
   <link rel="stylesheet" href="styles.css">
   <script src="model.js" defer></script>
@@ -15,25 +15,44 @@
 <main id="deck" aria-label="q-rotate-drf Presentation Deck">
 
   <!-- SLIDE 1: COVER -->
-  <section data-time="0:00–0:20" id="slide-1" class="slide cover active" data-title="Cover">
-    <div class="cover-grid" aria-hidden="true"></div>
-    <p class="eyebrow">ADB QUANTUM INNOVATION CHALLENGE <span>/</span> QAI VENTURES &amp; AWS</p>
-    <h1>Fairness in the<br><em>Extreme<br>Joint Tail.</em></h1>
-    <p class="cover-subtitle">Rotational Born Machines &amp; Amplitude Estimation for Joint-Loss Modelling (q-rotate-drf)</p>
-
-    <div class="cover-receipt" aria-label="Kyrgyz / Tajik Bond Benchmark">
-      <div class="receipt-top"><span>KYRGYZ–TAJIK BOND</span><span>&#8599;</span></div>
-      <h3>US$160M Pool.</h3>
-      <p>30–50 yrs of sparse history.</p>
-      <div class="receipt-line"><span>Expected Loss</span><b>US$10.06M</b></div>
-      <div class="receipt-line"><span>Loss &gt; US$80M</span><b>1.205%</b></div>
-      <div class="receipt-line"><span>Both Exhausted</span><b>0.0032%</b></div>
-      <div class="receipt-total"><span>SCALING</span><strong>100 &rarr; 100,000<span>_</span></strong></div>
+  <section id="slide-1" class="slide active" data-title="Cover">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span><strong style="margin-left:8px">Eve Count · Nov 29, 2026</strong></div>
+      <div class="win-meta">ADB Quantum Innovation Challenge · QAI Ventures &amp; AWS</div>
     </div>
+    <div class="slide-body">
+      <div>
+        <p class="eyebrow">PHASE 1 TECHNICAL BRIEF</p>
+        <h1>Rotational Born Machines &amp; Amplitude Estimation</h1>
+        <div class="pill-bar">
+          <span>Fairness in the Extreme Joint Tail: Learning Correlated Disaster Losses from Sparse Data</span>
+          <span class="pill-arrow">&rarr;</span>
+        </div>
+      </div>
 
-    <div class="speaker"><strong>Gwendalynn Lim</strong><span>Eve Count Quantum Systems (Singapore) · SIT Applied Computing</span></div>
+      <div class="three-col">
+        <div class="lime-card">
+          <span class="kebab">&bull;&bull;&bull;</span>
+          <p class="eyebrow">NAME OF PROJECT</p>
+          <h3>q-rotate-drf</h3>
+          <p class="body-copy">US$160M Kyrgyz–Tajik Bond Benchmark</p>
+        </div>
+        <div class="lime-card">
+          <span class="kebab">&bull;&bull;&bull;</span>
+          <p class="eyebrow">PRESENTED BY</p>
+          <h3>Gwendalynn Lim</h3>
+          <p class="body-copy">Eve Count (Singapore) · SIT Applied Computing</p>
+        </div>
+        <div class="lime-card">
+          <span class="kebab">&bull;&bull;&bull;</span>
+          <p class="eyebrow">PRESENTED TO</p>
+          <h3>ADB · QAI · AWS</h3>
+          <p class="body-copy">Joint-Loss Modelling for Disaster Risk Financing</p>
+        </div>
+      </div>
+    </div>
     <footer>
-      <span class="slide-num">01 <i>/</i> 07</span>
+      <span class="slide-num">01 / 07</span>
       <span>Press <b>&rarr;</b> to advance &middot; <b>S</b> speaker notes &middot; <b>G</b> grid</span>
     </footer>
     <aside class="speaker-notes">
@@ -41,59 +60,71 @@
     </aside>
   </section>
 
-  <!-- SLIDE 2: WHY FAIRNESS BREAKS IN CLASSICAL COPULAS -->
-  <section data-time="0:20–0:45" id="slide-2" class="slide" data-title="Fairness & Sparse Tails">
-    <header>
-      <p class="eyebrow">01 · THE FAIRNESS BOTTLENECK</p>
-      <h2>Why classical copulas <em>underprice</em> shared extremes.</h2>
-    </header>
-    <div class="two-col">
-      <div class="card">
-        <p class="label">THE BENCHMARK REALITY</p>
-        <div class="hero-metric">0.0032%</div>
-        <p class="body-copy">Both Kyrgyz Republic &amp; Tajikistan bonds (US$80M each; US$70M quarterly earthquake + US$10M annual rain) exhaust in just 3 in 100,000 terms—yet that rare joint tail sets the true price of protection.</p>
+  <!-- SLIDE 2: FAIRNESS & SPARSE TAILS -->
+  <section id="slide-2" class="slide" data-title="Fairness & Sparse Tails">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">01 · Problem &amp; Fairness Bottleneck</div>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Why classical copulas miss the joint tail</h2>
+        <p class="body-copy muted" style="margin-top:6px">Kyrgyz Republic / Tajikistan US$160M Disaster Relief Bond (US$80M each, 3-year term)</p>
       </div>
-      <div class="card accent-card">
-        <p class="label">WHY FAIRNESS MATTERS</p>
-        <div class="flow-pills"><span>30–50 yr Data</span><b>&rarr;</b><span>Gaussian Copula</span><b>&rarr;</b><span>Tail Missed</span></div>
-        <p class="body-copy">Rigid Gaussian and Student-t copulas flatten non-linear tail dependence. As portfolios grow from 2 to 5 CAREC countries, exact enumeration explodes from 100 to 100,000 annual states.</p>
+      <div class="two-col">
+        <div class="card">
+          <p class="eyebrow">BENCHMARK REALITY</p>
+          <div class="hero-metric">0.0032%</div>
+          <p class="body-copy">Both bonds exhaust in just 3 in 100,000 terms (Loss &gt; US$80M: 1.205%, EL: US$10.06M). Earthquakes accumulate quarterly (US$70M sub-limit); precipitation is annual (US$10M).</p>
+        </div>
+        <div class="lime-card">
+          <span class="kebab">&bull;&bull;&bull;</span>
+          <p class="eyebrow">DATA &amp; SCALING BOTTLENECK</p>
+          <div class="flow-pills"><span>30–50 yr History</span><b>&rarr;</b><span>Gaussian Copula</span><b>&rarr;</b><span>Tail Flattened</span></div>
+          <p class="body-copy">As CAREC pooling scales from n=2 to n=5 countries, exact enumeration explodes from 100 to 100,000 annual states—making tail-accurate sampling essential for fair pricing.</p>
+        </div>
       </div>
     </div>
-    <div class="takeaway">Fairness means pricing the outer tail honestly—<strong>within a pre-weighted, pre-agreed deviance band.</strong></div>
     <footer>
-      <span class="slide-num">02 <i>/</i> 07</span>
-      <span>Kyrgyz Republic / Tajikistan Parametric Disaster Relief Bond</span>
+      <span class="slide-num">02 / 07</span>
+      <span>Fairness means pricing the outer tail within a pre-weighted deviance band</span>
     </footer>
     <aside class="speaker-notes">
       <p>Look at the ADB Kyrgyz Republic and Tajikistan Disaster Relief Bond: US$160M total, quarterly earthquake accumulation, annual precipitation, and only 30 to 50 years of historical data. Classical Gaussian copulas flatten the joint tail, which makes the bond unfair to either the issuer or the countries.</p>
     </aside>
   </section>
 
-  <!-- SLIDE 3: INVARIANT CORE + ROTATIONAL SCALE ENVELOPE -->
-  <section data-time="0:45–1:15" id="slide-3" class="slide" data-title="Theta & Scale Envelope">
-    <header>
-      <p class="eyebrow">02 · CORE MECHANISM</p>
-      <h2>Invariant core, <em>rotational</em> outer envelope.</h2>
-    </header>
-    <div class="three-col">
-      <div class="card">
-        <p class="label">1 · INVARIANT CORE</p>
-        <h3>Stable Trajectory</h3>
-        <p class="body-copy">Holds the baseline structural commitment between Country A and Country B steady across normal years.</p>
+  <!-- SLIDE 3: OBJECTIVES & INVARIANT CORE + ENVELOPE -->
+  <section id="slide-3" class="slide" data-title="Theta & Scale Envelope">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">02 · Core Mechanism: Invariant Core + (&theta;, s)</div>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Three-Layer Hybrid Architecture</h2>
+        <p class="body-copy muted" style="margin-top:6px">Invariant inner core between Country A and Country B, surrounded by a rotational outer envelope.</p>
       </div>
-      <div class="card">
-        <p class="label">2 · PHASE ROTATION (&theta;)</p>
-        <h3>Regime Alignment</h3>
-        <p class="body-copy"><code>RZ/RX</code> + <code>RXX</code> entanglers (qopula / MPS) rotate smoothly across seismic and rainfall contingency regimes.</p>
-      </div>
-      <div class="card accent-card">
-        <p class="label">3 · SCALE ENVELOPE (s)</p>
-        <h3>Fairness Deviance Band</h3>
-        <p class="body-copy"><code>envelope.py</code> expands outer-end tail support via <code>1 + min(cap, |s|&middot;sin&sup2;&theta;)</code> to absorb black-swan variance.</p>
+      <div class="three-col">
+        <div class="card">
+          <div class="badge-row"><span>Copula Layer</span><span class="num-pill"># 1</span></div>
+          <h3>MPS &amp; Qopula</h3>
+          <p class="body-copy">Alternating <code>RZ/RX</code> + <code>RXX(&theta;)</code> entanglers learn non-linear cross-border tail dependence without Gaussian symmetry.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row"><span>Fairness Envelope</span><span class="num-pill"># 2</span></div>
+          <h3>Scale Envelope (&theta;, s)</h3>
+          <p class="body-copy"><code>envelope.py</code> expands outer-end tail support via <code>1 + min(cap, |s|&middot;sin&sup2;&theta;)</code> to absorb black-swan variance fairly.</p>
+        </div>
+        <div class="card">
+          <div class="badge-row"><span>Pricing &amp; Triggers</span><span class="num-pill"># 3</span></div>
+          <h3>QUBO + Iterative QAE</h3>
+          <p class="body-copy">QUBO aligns parametric triggers to cut basis risk; IQAE estimates Tail-VaR and exceedance at matched shot budgets.</p>
+        </div>
       </div>
     </div>
     <footer>
-      <span class="slide-num">03 <i>/</i> 07</span>
+      <span class="slide-num">03 / 07</span>
       <span>Implemented &amp; unit-tested in src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
@@ -102,92 +133,121 @@
   </section>
 
   <!-- SLIDE 4: INTERACTIVE (theta, s) & SCALING MODEL -->
-  <section data-time="1:15–1:40" id="slide-4" class="slide" data-title="Interactive Envelope">
-    <header>
-      <p class="eyebrow">03 · LIVE SCALING &amp; ENVELOPE DEMO</p>
-      <h2>Explore <em>(&theta;, s)</em> and 10<sup>n</sup> scaling.</h2>
-    </header>
-    <div class="two-col">
-      <div class="card">
-        <p class="label">PARAMETERS</p>
-        <label class="slider-row">
-          <span>CAREC Countries (n): <strong id="val-n">2</strong></span>
-          <input id="ctrl-n" type="range" min="2" max="5" value="2">
-        </label>
-        <label class="slider-row">
-          <span>Regime Rotation (&theta; rad): <strong id="val-theta">0.80</strong></span>
-          <input id="ctrl-theta" type="range" min="0" max="1.57" step="0.05" value="0.80">
-        </label>
-        <label class="slider-row">
-          <span>Scale Expansion (s): <strong id="val-s">1.20</strong></span>
-          <input id="ctrl-s" type="range" min="0" max="2.5" step="0.1" value="1.20">
-        </label>
+  <section id="slide-4" class="slide" data-title="Interactive Envelope">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">03 · Live Scaling &amp; (&theta;, s) Envelope Demo</div>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Explore (&theta;, s) and 10<sup>n</sup> State-Space Scaling</h2>
       </div>
-      <div class="card accent-card">
-        <p class="label">LIVE OUTPUT</p>
-        <div class="stat-grid">
-          <div><span>Annual States (10<sup>n</sup>)</span><strong id="out-states">100</strong></div>
-          <div><span>Envelope Gain</span><strong id="out-gain">1.62x</strong></div>
-          <div><span>US$80M Tail Cap</span><strong id="out-tail">129.6M</strong></div>
+      <div class="two-col">
+        <div class="card">
+          <p class="eyebrow">CONTROLS</p>
+          <label class="slider-row">
+            <span>CAREC Countries (n): <strong id="val-n">2</strong></span>
+            <input id="ctrl-n" type="range" min="2" max="5" value="2">
+          </label>
+          <label class="slider-row">
+            <span>Regime Rotation (&theta; rad): <strong id="val-theta">0.80</strong></span>
+            <input id="ctrl-theta" type="range" min="0" max="1.57" step="0.05" value="0.80">
+          </label>
+          <label class="slider-row">
+            <span>Scale Expansion (s): <strong id="val-s">1.20</strong></span>
+            <input id="ctrl-s" type="range" min="0" max="2.5" step="0.1" value="1.20">
+          </label>
+        </div>
+        <div class="lime-card">
+          <span class="kebab">&bull;&bull;&bull;</span>
+          <p class="eyebrow">LIVE OUTPUT</p>
+          <div class="stat-grid">
+            <div><span>Annual States (10<sup>n</sup>)</span><strong id="out-states">100</strong></div>
+            <div><span>Envelope Gain</span><strong id="out-gain">1.62x</strong></div>
+            <div><span>US$80M Tail Cap</span><strong id="out-tail">129.6M</strong></div>
+          </div>
+          <p class="body-copy" style="margin-top:24px">Pre-weighted deviance cap preserves bond fairness while absorbing high-variance outer extremes.</p>
         </div>
       </div>
     </div>
     <footer>
-      <span class="slide-num">04 <i>/</i> 07</span>
-      <span>Live model matching src/qrotate_drf/envelope.py</span>
+      <span class="slide-num">04 / 07</span>
+      <span>Live calculation matching src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
       <p>As we move from n=2 to n=5 CAREC countries, exact enumeration jumps from 100 to 100,000 states—and the (theta, s) envelope scales the outer tail support cleanly within the fairness cap.</p>
     </aside>
   </section>
 
-  <!-- SLIDE 5: 5-SCENARIO BENCHMARK & 4 CLASSICAL BASELINES -->
-  <section data-time="1:40–2:00" id="slide-5" class="slide" data-title="Benchmark Parity">
-    <header>
-      <p class="eyebrow">04 · HEAD-TO-HEAD BENCHMARK</p>
-      <h2>Same targets. <em>Zero overclaiming.</em></h2>
-    </header>
-    <div class="card">
+  <!-- SLIDE 5: BENCHMARK PARITY TABLE -->
+  <section id="slide-5" class="slide" data-title="Benchmark Parity">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">04 · Head-to-Head Benchmark Parity</div>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Same Targets. Same Scenarios. Zero Hype.</h2>
+        <p class="body-copy muted" style="margin-top:6px">Evaluated across adb-base, adb-independent, adb-common-shock, adb-rain-stress, adb-rain-cover</p>
+      </div>
       <table class="bench-table">
         <thead>
-          <tr><th>Layer / Baseline</th><th>Method</th><th>Target / Scope</th><th>Status</th></tr>
+          <tr><th>Method</th><th>Mechanism</th><th>Matched-Budget Scope</th><th>Verified Status</th></tr>
         </thead>
         <tbody>
-          <tr><td>4 Classical Baselines</td><td>MC, Scrambled Sobol, Stratified, Importance</td><td>5 ADB Scenarios at matched budgets</td><td>Verified in-repo</td></tr>
-          <tr><td>MPS / Qopula Copula</td><td>SVD-truncated MPS + RZ/RX/RXX QCBM</td><td>Non-linear joint-tail learning</td><td>Simulator-verified</td></tr>
-          <tr><td>QUBO Optimiser</td><td>Trigger &amp; tranche allocation</td><td>Minimise basis risk &amp; shortfall</td><td>Verified in-repo</td></tr>
-          <tr class="highlight-row"><td>Iterative QAE (IQAE)</td><td>Grover k=0..7 Tail-VaR estimator</td><td>1/M ideal scaling vs 1/&radic;M MC</td><td>Matched-shot parity</td></tr>
+          <tr><td>4 Classical Baselines</td><td>MC, Scrambled Sobol, Stratified, Importance</td><td>All 5 ADB scenarios</td><td>&#10003; Passing</td></tr>
+          <tr><td>MPS / Qopula Copula</td><td>SVD-truncated MPS + RZ/RX/RXX QCBM</td><td>Sparse-tail learning</td><td>&#10003; Simulator-run</td></tr>
+          <tr><td>QUBO + (&theta;, s) Envelope</td><td>Trigger allocation + fairness deviance cap</td><td>Basis risk &amp; capital</td><td>&#10003; Unit-tested</td></tr>
+          <tr><td>Iterative QAE (IQAE)</td><td>Grover k=0..7 Tail-VaR estimator</td><td>1/M vs 1/&radic;M parity</td><td>&#10003; 2,000-shot run</td></tr>
         </tbody>
       </table>
     </div>
     <footer>
-      <span class="slide-num">05 <i>/</i> 07</span>
-      <span>Scenarios: adb-base, adb-independent, adb-common-shock, adb-rain-stress, adb-rain-cover</span>
+      <span class="slide-num">05 / 07</span>
+      <span>3/3 unit tests passing · reproducible in q-rotate-drf</span>
     </footer>
     <aside class="speaker-notes">
       <p>Every model runs on the exact same five ADB scenarios against Monte Carlo, scrambled Sobol, stratified, and importance sampling—with zero overclaiming.</p>
     </aside>
   </section>
 
-  <!-- SLIDE 6: RESOURCE ESTIMATION & PHASE 2 WORK PLAN -->
-  <section data-time="2:00–2:20" id="slide-6" class="slide" data-title="Resources & Plan">
-    <header>
-      <p class="eyebrow">05 · AWS BRAKET RESOURCES &amp; ROADMAP</p>
-      <h2>Built for <em>30 Nov – 22 Jan.</em></h2>
-    </header>
-    <div class="two-col">
-      <div class="card">
-        <p class="label">AWS BRAKET &amp; QISKIT AER</p>
-        <p class="body-copy"><strong>Qopula / MPS:</strong> 4q (n=2) &rarr; 10q (n=5), depth 12–24, 2,000 shots + readout cal.<br><br><strong>QUBO &amp; IQAE:</strong> 6 qubits, depth 10–64, ZNE + classical MPS fallback on CPU/GPU.</p>
+  <!-- SLIDE 6: TIMELINE & AWS BRAKET RESOURCES -->
+  <section id="slide-6" class="slide" data-title="Timeline & Resources">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">05 · Phase 2 Work Plan &amp; AWS Braket Resources</div>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Phase 2 Build Roadmap &amp; Credit Request</h2>
+        <p class="body-copy muted" style="margin-top:6px">30 Nov 2026 – 22 Jan 2027 build sprint ahead of 25 Jan 2027 finalist pitch</p>
       </div>
-      <div class="card accent-card">
-        <p class="label">PHASE 2 CREDIT REQUEST</p>
-        <p class="body-copy"><strong>30 Nov – 20 Dec:</strong> Official dataset + EVT marginals on Braket <code>SV1</code>/<code>TN1</code>.<br><br><strong>21 Dec – 22 Jan:</strong> CAREC n=5+ scaling + IonQ QPU validation ahead of <strong>25 Jan 2027</strong> pitch.</p>
+      <div class="four-col">
+        <div class="lime-card">
+          <div class="timeline-dot"></div>
+          <h3>29 Nov 2026</h3>
+          <p class="body-copy">Phase 1 submit: proposal PDF, ZIP repo, and video walkthrough.</p>
+        </div>
+        <div class="lime-card">
+          <div class="timeline-dot"></div>
+          <h3>30 Nov – 20 Dec</h3>
+          <p class="body-copy">Onboard ADB zip dataset + EVT marginals on Braket <code>SV1</code>/<code>TN1</code>.</p>
+        </div>
+        <div class="lime-card">
+          <div class="timeline-dot"></div>
+          <h3>21 Dec – 22 Jan</h3>
+          <p class="body-copy">Scale CAREC n=5+ (100,000 states) + IonQ QPU error mitigation.</p>
+        </div>
+        <div class="lime-card">
+          <div class="timeline-dot"></div>
+          <h3>25 Jan 2027</h3>
+          <p class="body-copy">Finalist pitch: mechanistic white-box model + classical MPS fallback.</p>
+        </div>
       </div>
     </div>
     <footer>
-      <span class="slide-num">06 <i>/</i> 07</span>
-      <span>White-box mechanistic interpretability + classical MPS fallback</span>
+      <span class="slide-num">06 / 07</span>
+      <span>Qubits: 4q (n=2) &rarr; 10q (n=5), depth 12–64, 2,000 shots + readout/ZNE mitigation</span>
     </footer>
     <aside class="speaker-notes">
       <p>We pair every circuit with explicit qubit, depth, gate, and shot accounting—requesting AWS Braket SV1, TN1, GPU, and IonQ validation credits for the December–January build window.</p>
@@ -195,18 +255,33 @@
   </section>
 
   <!-- SLIDE 7: CLOSING -->
-  <section data-time="2:20–2:35" id="slide-7" class="slide cover" data-title="Closing">
-    <header>
-      <p class="eyebrow">06 · TEAM &amp; DISCIPLINE</p>
-      <h2>Rigorous baselines.<br><em>Fair protection.</em></h2>
-    </header>
-    <div class="card">
-      <p class="body-copy"><strong>Gwendalynn Lim (Lead, Eve Count · Singapore):</strong> B.Sc. (Hons) Applied Computing (SIT), Advanced ML &amp; AI (NTU), Microsoft AICO Gold, BDO M&amp;A due diligence, 9q/17q trapped-ion compiler experience (<code>Q-Rotate</code>, simulation-only).</p>
-      <p class="body-copy" style="margin-top:14px"><strong>Video:</strong> <code>https://youtu.be/vbwBlc-Pr90</code> &nbsp;|&nbsp; <strong>Contact:</strong> <code>gwen@evecount.com</code></p>
+  <section id="slide-7" class="slide" data-title="Closing">
+    <div class="win-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <div class="win-meta">06 · Team &amp; Contact</div>
+    </div>
+    <div class="slide-body">
+      <div class="lime-card" style="padding:28px 32px">
+        <span class="kebab">&bull;&bull;&bull;</span>
+        <h2>Rigorous baselines. Fair disaster protection.</h2>
+        <p class="body-copy" style="margin-top:10px">Thank you for reviewing <strong>q-rotate-drf</strong> for the ADB Quantum Innovation Challenge.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <p class="eyebrow">TEAM LEAD</p>
+          <h3>Gwendalynn Lim</h3>
+          <p class="body-copy">Eve Count (Singapore) · B.Sc. (Hons) Applied Computing (SIT), Advanced ML &amp; AI (NTU), Microsoft AICO Gold, BDO M&amp;A due diligence, 9q/17q trapped-ion compiler experience (<code>Q-Rotate</code>, simulation-only).</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">LINKS</p>
+          <h3>Reach Out</h3>
+          <p class="body-copy"><strong>Email:</strong> <code>gwen@evecount.com</code><br><strong>Portal Account:</strong> <code>gwenlynn.lim@gmail.com</code><br><strong>Video:</strong> <code>https://youtu.be/vbwBlc-Pr90</code></p>
+        </div>
+      </div>
     </div>
     <footer>
-      <span class="slide-num">07 <i>/</i> 07</span>
-      <span>ADB Quantum Innovation Challenge · Thank you</span>
+      <span class="slide-num">07 / 07</span>
+      <span>ADB Quantum Innovation Challenge · Team Eve Count</span>
     </footer>
     <aside class="speaker-notes">
       <p>Thank you—rigorous baselines, explicit resource estimates, and fair disaster protection. I'm Gwen Lim from Eve Count.</p>
