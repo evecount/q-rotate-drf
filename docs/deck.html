@@ -55,7 +55,8 @@
       <span>Gwendalynn Lim &middot; Eve Count &middot; <b>&rarr;</b> advance &middot; <b>S</b> notes &middot; <b>G</b> grid</span>
     </footer>
     <aside class="speaker-notes">
-      <p>I'm Gwen Lim from Eve Count in Singapore. When a disaster crosses a border, both sides need protection priced without a hidden free lunch in the tail. That price lives or dies on the rarest case, both hit together, and today's standard maths flattens it almost to zero because the records are so short. Our method learns that joint worst case from sparse data, prices it, and sets balanced payout triggers, tested end to end on ADB's Kyrgyz-Tajik disaster bond.</p>
+      <p>Hi, I'm Gwen Lim from Eve Count in Singapore. When an earthquake or flood crosses a border, two neighbouring countries need protection that pays out together—priced with no free lunch in the tail, so the trade works for both sides.</p>
+      <p>That price lives or dies on the rarest case of all: both countries hit at once. With only 30 to 50 years of records, classical maths flattens that joint worst case almost to zero. Our system, <strong>q-rotate-drf</strong>, learns it, prices it, and sets balanced payout triggers—tested end to end on ADB's US$160M Kyrgyz Republic and Tajikistan Disaster Relief Bond.</p>
     </aside>
   </section>
 
@@ -101,7 +102,8 @@
       <span>Tail equilibrium means pricing the outer tail within a pre-weighted deviance band</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Look at the ADB Kyrgyz Republic and Tajikistan Disaster Relief Bond: US$160M total, quarterly earthquake accumulation, annual precipitation, and only 30 to 50 years of historical data. Classical Gaussian copulas flatten the joint tail, which misprices the bond for either the issuer or the countries.</p>
+      <p>Look at the ADB Kyrgyz–Tajik bond: US$160M total, combining quarterly earthquake accumulation and annual precipitation, with only 30 to 50 years of history. A classical Gaussian copula has literally never seen both countries hit past US$80M at once, so it misprices the bond for either the issuer or the countries.</p>
+      <p>As CAREC pooling scales from 2 to 5 countries, exact annual states explode from 100 to 100,000. Our two-part core fixes both: the <strong>Qopula</strong> circuit learns non-linear dependence, while our <strong>Scale Envelope</strong> keeps the median core fixed and expands only the outer tail inside a pre-agreed deviance cap.</p>
     </aside>
   </section>
 
@@ -143,7 +145,8 @@
       <span>Implemented &amp; unit-tested in src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
-      <p>This is our core intuition: keep an invariant inner core travelling cleanly from Country A to Country B, while letting rotational phase theta and scale s expand the outer envelope within a pre-weighted deviance cap so black-swan variance is absorbed without distorting the core.</p>
+      <p>Here is our three-layer hybrid architecture, implemented and unit-tested in Python. Layer 1 is the Qopula and MPS Born machine—alternating single-qubit rotations and RXX entanglers on 4 to 10 qubits.</p>
+      <p>Layer 2 is <code>envelope.py</code>: an invariant inner core travels cleanly from Country A to Country B, while rotational phase theta and scale s widen outer-tail support inside a fixed deviance cap of 2.5. Layer 3 pairs a QUBO optimiser—selecting triggers at US$35M, US$55M, and US$85M—with Iterative QAE to price the extreme tail.</p>
     </aside>
   </section>
 
@@ -210,7 +213,8 @@
       <span>Live calculation matching src/qrotate_drf/envelope.py</span>
     </footer>
     <aside class="speaker-notes">
-      <p>As we move from n=2 to n=5 CAREC countries, exact enumeration jumps from 100 to 100,000 states—and the (theta, s) envelope scales the outer tail support cleanly within the deviance cap.</p>
+      <p>Watch the live model as we scale from 2 to 5 CAREC countries. In calm regimes, small theta keeps Envelope Gain near 1x so governments don't overpay in quiet years. As cross-border stress rises, theta and s expand outer support while the deviance cap prevents runaway premiums.</p>
+      <p>At n=5, an exact classical table would need 100,000 rows—our sampler never has to build it, giving bond structurers lower basis risk, tighter capital efficiency around the US$10.06M Expected Loss, and funded tail solvency.</p>
     </aside>
   </section>
 
@@ -235,7 +239,7 @@
           <span class="kebab">&bull;&bull;&bull;</span>
           <p class="eyebrow">ITERATIVE QAE (IQAE · 2,000 SHOTS)</p>
           <div class="hero-metric">1.107%</div>
-          <p class="body-copy">Iterative Grover rounds (k = 0, 1, 3, 7) estimate P(Loss &gt; US$80M) without deep QPE circuits, tracking the 1.266% truth. Motivates EVT + (&theta;, s) envelope in Phase 2.</p>
+          <p class="body-copy">Catches the <strong>~1-in-80-yr US$80M+ joint shock</strong> (87% of the 1.266% testbed truth) while classical copulas slept on it at 0%.</p>
         </div>
         <div class="card">
           <p class="eyebrow">CLASSICAL BEST (EL)</p>
@@ -245,7 +249,7 @@
       </div>
       <div style="background:#1b1b19;color:#ffffff;border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.45;display:flex;align-items:center;gap:12px;">
         <span style="background:#e6eeaa;color:#1b1b19;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:0.06em;white-space:nowrap;">ROUND-2 QUANTUM ADVANTAGE</span>
-        <span>4-qubit Qopula (KL 0.0216) + 2,000-shot IQAE (<em>O(1/N)</em> tail speedup) + QUBO triggers &mdash; shallow enough to run live on AWS Braket QPUs in Phase 2, scaling from 2 to 5 CAREC countries (100 &rarr; 100k states).</span>
+        <span>4-qubit Qopula (KL 0.0216) + 2,000-shot IQAE (1/N tail speedup) + QUBO triggers &mdash; slated for AWS Braket QPU runs in Phase 2, scaling from 2 to 5 CAREC countries (100 &rarr; 100k states).</span>
       </div>
     </div>
     <footer>
@@ -254,7 +258,8 @@
       <span>Full results table in ADB_Phase1_Scientific_Proposal.pdf &amp; benchmark_sample_output.json · 3/3 tests passing</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Here is the result in one breath. Every empirical sampler trained on 35 sparse years priced the extreme tail past US$80M at zero, because nothing in that short sample exceeded the historical maximum. Importance sampling nailed the average loss at 10.05. Meanwhile, Iterative Quantum Amplitude Estimation—IQAE, which amplifies rare-event probabilities in shallow Grover rounds for quadratic O(1/N) shot precision—estimated the 1.266 percent tail probability at 1.107 percent in 2,000 shots, showing why Phase 2 pairs EVT tail marginals with our (theta, s) envelope.</p>
+      <p>Here is what our 5-scenario benchmark found on <code>adb-base</code> (3/3 tests passing). In our calibrated testbed, the true probability of joint losses exceeding US$80M is 1.266%. Every classical copula and empirical sampler trained on the 35-year record priced it at zero.</p>
+      <p>Importance sampling nailed Expected Loss at 10.05 against 10.06—we keep the best classical methods in the loop and honest. Meanwhile, Iterative Quantum Amplitude Estimation (IQAE)—which gets the quadratic sampling speedup, error shrinking as 1/N rather than 1/&radic;N—priced that roughly 1-in-80-year US$80M+ joint shock at 1.107% in 2,000 shots, catching 87% of the true tail while classical copulas slept on it at zero. Paired with our 4-qubit Qopula (KL 0.0216), it is slated for Braket QPU runs in Phase 2.</p>
     </aside>
   </section>
 
@@ -312,7 +317,8 @@
       <span>Qubits: 4q (n=2) &rarr; 10q (n=5), depth 12–64, 2,000 shots + readout/ZNE mitigation</span>
     </footer>
     <aside class="speaker-notes">
-      <p>We pair every circuit with explicit qubit, depth, gate, and shot accounting—requesting AWS Braket SV1, TN1, GPU, and IonQ validation credits for the December–January build window.</p>
+      <p>Phase 2 is scoped across 54 days to the 25 January finalist pitch. From 30 Nov to 20 Dec, we onboard the official ADB dataset and attach EVT tail marginals on Amazon Braket SV1 and TN1 simulators.</p>
+      <p>From 21 Dec to 22 Jan, we scale to 5+ countries (100,000 states) and run small-shot IonQ trapped-ion QPU validation with ZNE and readout error mitigation—always paired with a classical MPS fallback at matched budgets, with explicit 4–10 qubit, depth 12–64, 2,000-shot accounting.</p>
     </aside>
   </section>
 
@@ -332,12 +338,12 @@
         <div class="card">
           <p class="eyebrow">TEAM LEAD</p>
           <h3>Gwendalynn Lim</h3>
-          <p class="body-copy">Eve Count (Singapore) · B.Sc. (Hons) Applied Computing at SIT via the CSM stackable micro-credential pathway (first micro-credential, Deep Learning Forecasting, completed Sep 2026; degree in progress), Advanced ML &amp; AI (NTU), Microsoft AICO Gold, BDO M&amp;A due diligence, 9q/17q trapped-ion compiler experience (<code>Q-Rotate</code>, simulation-only).</p>
+          <p class="body-copy">Eve Count (Singapore) · B.Sc. (Hons) Applied Computing at SIT via the CSM stackable micro-credential pathway (first micro-credential, Deep Learning Forecasting, completed Sep 2026; degree in progress), Advanced ML &amp; AI (NTU), Microsoft AICO Gold, IEEE Guest Lecturer, 9q/17q trapped-ion compiler experience (<code>Q-Rotate</code>, simulation-only).</p>
         </div>
         <div class="card">
           <p class="eyebrow">LINKS</p>
           <h3>Reach Out</h3>
-          <p class="body-copy"><strong>Email:</strong> <a href="mailto:gwen@evecount.com">gwen@evecount.com</a><br><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gwendalynnlim" target="_blank" rel="noopener">linkedin.com/in/gwendalynnlim</a><br><strong>Repo:</strong> <a href="https://github.com/evecount/q-rotate-drf" target="_blank" rel="noopener">github.com/evecount/q-rotate-drf</a><br><strong>Video:</strong> <a href="https://youtu.be/vbwBlc-Pr90" target="_blank" rel="noopener">youtu.be/vbwBlc-Pr90</a></p>
+          <p class="body-copy"><strong>Email:</strong> <a href="mailto:gwen@evecount.com">gwen@evecount.com</a><br><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gwendalynnlim" target="_blank" rel="noopener">linkedin.com/in/gwendalynnlim</a><br><strong>Repo:</strong> <a href="https://github.com/evecount/q-rotate-drf" target="_blank" rel="noopener">github.com/evecount/q-rotate-drf</a><br><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=7p13es41Mro" target="_blank" rel="noopener">youtube.com/watch?v=7p13es41Mro</a></p>
         </div>
       </div>
     </div>
@@ -346,7 +352,7 @@
       <span>ADB Quantum Innovation Challenge · Team Eve Count</span>
     </footer>
     <aside class="speaker-notes">
-      <p>Thank you—rigorous baselines, explicit resource estimates, and bankable disaster protection. I'm Gwen Lim from Eve Count.</p>
+      <p>Thank you for reviewing q-rotate-drf. Everything in this brief is reproducible directly from our repository—the code, the five-scenario benchmark output, and unit tests any judge can run in under a minute. I'm Gwen Lim from Eve Count in Singapore: rigorous baselines, explicit quantum resource estimates, and bankable disaster protection. Thank you.</p>
     </aside>
   </section>
 
