@@ -41,3 +41,22 @@ here for completeness and should not be cited as a qopula result.
 - `qopula_adb_base.qasm` — the fitted circuit in its original RXX form
 - `qopula_adb_base_kingston.qasm` — the verified equivalent circuit actually executed
 - `ibm_kingston_run.json` — job metadata, fitted parameters, simulator probabilities, hardware counts
+
+## Full scenario sweep (added later the same day, 4 Dec 2026)
+
+All five scenarios in the ADB benchmark reference were subsequently fitted with
+the same seeded pipeline and executed on ibm_kingston at 4,096 shots each.
+Every circuit was verified unitary-identical to its original RXX form before
+submission, by the method described above.
+
+| Scenario | Fit KL | Job ID | TVD vs simulator |
+|---|---|---|---|
+| adb-base | 0.02158 | dc96ge4o36ts73d255sg | 0.0563 |
+| adb-independent | 0.03112 | dc96itq47qes73bj3osg | 0.0489 |
+| adb-common-shock | 0.03636 | dc96k9i47qes73bj3r1g | 0.0800 |
+| adb-rain-stress | 0.04827 | dc96meko36ts73d25eh0 | 0.0527 |
+| adb-rain-cover | 0.09046 | dc96ntko36ts73d25h40 | 0.0574 |
+
+Full parameters, simulator probabilities and hardware counts for the four
+additional scenarios are in `ibm_kingston_scenarios.json`; the executed
+circuits are the `qopula_adb-*_kingston.qasm` files alongside it.
